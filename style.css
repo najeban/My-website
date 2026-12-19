@@ -1,0 +1,223 @@
+/* ===== 1. COLOURS AND FONTS (change the look here) ===== */
+:root {
+  --bg: #f5f7fa;
+  --surface: #ffffff;
+  --ink: #14202e;
+  --muted: #566376;
+  --navy: #143f6f;
+  --navy-ink: #ffffff;
+  --line: #d9e0ea;
+  --chip: #e6ecf4;
+  --lcd-bg: #1b2a22;
+  --lcd-fg: #f2b134;
+  --lcd-dim: #8a7440;
+  --head: "Bricolage Grotesque", "Trebuchet MS", Arial, sans-serif;
+  --body: "Public Sans", Arial, Helvetica, sans-serif;
+}
+
+/* Dark mode: script.js sets data-theme="dark" on the page */
+:root[data-theme="dark"] {
+  --bg: #0e1621;
+  --surface: #16202e;
+  --ink: #e8edf4;
+  --muted: #9aa8bb;
+  --navy: #6fa8e8;
+  --navy-ink: #0e1621;
+  --line: #26354a;
+  --chip: #1f2d40;
+  color-scheme: dark;
+}
+
+/* ===== 2. BASIC PAGE SETTINGS ===== */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1rem/1.6 var(--body); }
+a { color: var(--navy); }
+:focus-visible { outline: 3px solid var(--lcd-fg); outline-offset: 2px; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+section { padding: 56px 0; }
+h1, h2, h3 { font-family: var(--head); line-height: 1.1; margin: 0; }
+h1 { font-size: clamp(2.4rem, 6vw, 4rem); font-weight: 800; }
+h2 { font-size: 1.9rem; font-weight: 800; margin-bottom: 24px; }
+h3 { font-size: 1.1rem; font-weight: 600; }
+.hint { color: var(--muted); margin-top: -12px; max-width: 64ch; }
+.print-only { display: none; }
+
+/* ===== 3. TOP MENU ===== */
+header { position: sticky; top: 0; z-index: 9; background: var(--surface); border-bottom: 1px solid var(--line); }
+header .wrap { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; min-height: 56px; }
+.logo { font: 800 1.1rem var(--head); color: var(--ink); text-decoration: none; }
+nav { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; }
+nav a { color: var(--muted); text-decoration: none; font-weight: 500; font-size: .95rem; }
+nav a:hover { color: var(--ink); }
+.toggle { background: none; border: 1px solid var(--line); color: var(--ink); border-radius: 8px; padding: 6px 12px; font: 500 .9rem var(--body); cursor: pointer; }
+
+/* thin bar under the menu that fills as you scroll (script.js sets the width) */
+.progress { position: absolute; left: 0; bottom: -1px; height: 3px; width: 0; background: var(--lcd-fg); }
+
+/* ===== 4. BUTTONS ===== */
+.buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border: 2px solid var(--navy); border-radius: 8px; font-weight: 600; text-decoration: none; }
+.btn.main { background: var(--navy); color: var(--navy-ink); }
+.btn.alt { color: var(--navy); }
+
+/* ===== 5. HERO AND THE METER ===== */
+.hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center; padding-top: 48px; }
+.hero p { max-width: 52ch; color: var(--muted); font-size: 1.1rem; }
+.role { font: 600 1.2rem var(--head); color: var(--navy); margin: 12px 0 16px; }
+
+.meter { max-width: 460px; background: #2c3138; color: #cfd6df; border-radius: 18px; padding: 18px; box-shadow: 0 10px 30px rgba(0, 0, 0, .25); }
+.screen { background: var(--lcd-bg); border: 2px solid #0f1814; border-radius: 10px; padding: 16px; font-family: "Courier New", Courier, monospace; }
+.screen .label { color: var(--lcd-dim); font-size: .78rem; }
+.screen .gap { margin-top: 10px; }
+.screen .value { color: var(--lcd-fg); font-size: 1.15rem; letter-spacing: .06em; word-break: break-all; min-height: 1.6em; }
+.screen .big { font-size: 1.9rem; }
+.screen.low .big, .screen.low #status { color: #ff6b5e; }  /* turns red when credit is low */
+
+.meter form { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.meter label { display: block; font-size: .8rem; margin-bottom: 3px; }
+.meter input { width: 100%; min-height: 44px; padding: 8px; border: 1px solid #555; border-radius: 6px; background: #f3f5f8; color: #14202e; font: 500 1rem var(--body); }
+.meter button { grid-column: 1 / 3; min-height: 44px; border: 0; border-radius: 8px; background: var(--lcd-fg); color: #1b1b1b; font: 600 1rem var(--body); cursor: pointer; }
+.meter button:disabled { opacity: .5; cursor: not-allowed; }
+#loadButton { background: transparent; color: var(--lcd-fg); border: 2px solid var(--lcd-fg); }
+.meter small { display: block; margin-top: 10px; color: #9aa5b3; }
+
+/* ===== 6. ABOUT ===== */
+.about { display: flex; flex-wrap: wrap; align-items: center; gap: 28px; }
+.about p { flex: 1 1 320px; max-width: 68ch; margin: 0; }
+.avatar { width: 260px; height: 260px; max-width: 100%; justify-self: center; border-radius: 50%; object-fit: cover; border: 4px solid var(--navy); }
+
+/* ===== 7. EXPERIENCE TIMELINE ===== */
+.timeline { display: grid; gap: 28px; margin-left: 6px; padding-left: 24px; border-left: 3px solid var(--navy); }
+.job { position: relative; transition: opacity .3s; }
+.job::before { content: ""; position: absolute; left: -33px; top: 6px; width: 14px; height: 14px; border-radius: 50%; background: var(--bg); border: 3px solid var(--navy); }
+.job .company { color: var(--navy); font-weight: 600; }
+.job .when { color: var(--muted); font-size: .9rem; }
+.job ul { margin: 8px 0 0; padding-left: 18px; color: var(--muted); }
+.job li { margin-bottom: 4px; }
+.job.dim { opacity: .3; }
+
+/* ===== 8. SKILLS AND SQL DEMO ===== */
+.chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.chip { min-height: 44px; padding: 0 16px; background: var(--chip); color: var(--ink); border: 2px solid transparent; border-radius: 999px; font: 500 .95rem var(--body); cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--surface); border-color: var(--navy); }
+.detail { margin-top: 20px; min-height: 4.5em; padding: 16px 20px; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--navy); border-radius: 8px; }
+
+.code { margin-top: 14px; min-height: 3em; padding: 12px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; font: 500 .9rem/1.5 "Courier New", Courier, monospace; white-space: pre; overflow-x: auto; }
+.table-box { margin-top: 14px; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; background: var(--surface); font-size: .92rem; }
+th, td { padding: 8px 12px; text-align: left; white-space: nowrap; border-bottom: 1px solid var(--line); }
+th { background: var(--chip); }
+
+.play-panel { margin-top: 24px; }
+.play-panel[hidden] { display: none; }
+
+/* ===== 9. EDUCATION, CONTACT, FOOTER ===== */
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.item { margin-bottom: 18px; }
+.item span { display: block; color: var(--muted); font-size: .92rem; }
+footer { padding: 28px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+
+/* ===== 10. ANIMATIONS ===== */
+/* script.js adds the class "waiting" to items that have not been scrolled to yet */
+.reveal { transition: opacity .5s, transform .5s; }
+.reveal.waiting { opacity: 0; transform: translateY(14px); }
+
+/* Only play these if the visitor has not turned animations off on their device */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  @keyframes pulse { 50% { opacity: .4; } }
+  .hero h1 { animation: rise .6s ease both; }
+  .hero .role { animation: rise .6s .1s ease both; }
+  .hero p { animation: rise .6s .2s ease both; }
+  .hero .buttons { animation: rise .6s .3s ease both; }
+  .screen.low #status { animation: pulse 1s ease-in-out infinite; }
+  .btn, .chip { transition: transform .15s, box-shadow .15s; }
+  .btn:hover, .chip:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(0, 0, 0, .15); }
+
+  /* --- more animations --- */
+  @keyframes pop { from { opacity: 0; transform: scale(.7); } to { opacity: 1; transform: none; } }
+  @keyframes type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+  @keyframes float { 50% { transform: translateY(-10px); } }
+  @keyframes dot { from { transform: scale(0); } to { transform: scale(1); } }
+  @keyframes flash { from { background: #4a7a35; } to { background: var(--lcd-bg); } }
+
+  /* the job title types itself out */
+  .hero .role { width: fit-content; animation: type 1.4s .5s steps(18) both; }
+
+  /* the photo pops in, then floats gently */
+  .avatar { animation: pop .8s .3s ease both, float 5s 1.2s ease-in-out infinite; }
+
+  /* skill buttons pop in one after another (script.js gives each one a delay) */
+  .chips.reveal:not(.waiting) .chip { animation: pop .4s backwards; animation-delay: var(--i, 0s); }
+
+  /* a line grows under each heading when it appears */
+  h2::after { content: ""; display: block; width: 0; height: 4px; margin-top: 8px; border-radius: 2px; background: var(--navy); transition: width .8s .2s; }
+  h2:not(.waiting)::after { width: 64px; }
+
+  /* timeline jobs slide in from the left and their dots pop */
+  .job.reveal.waiting { transform: translateX(-30px); }
+  .job:not(.waiting)::before { animation: dot .5s .3s backwards; }
+
+  /* the meter screen flashes green when a token is accepted */
+  .screen.flash { animation: flash .8s; }
+}
+
+/* ===== 11. SMALLER SCREENS (tablet and phone) ===== */
+@media (min-width: 1200px) { .wrap { max-width: 1140px; } }
+@media (max-width: 760px) {
+  .hero, .two { grid-template-columns: 1fr; }
+  section { padding: 40px 0; }
+  h2 { font-size: 1.6rem; }
+  .about { justify-content: center; }
+}
+@media (max-width: 600px) {
+  .wrap { padding: 0 16px; }
+  nav { width: 100%; justify-content: space-between; gap: 4px 12px; }
+  nav a { padding: 10px 0; }
+  .hero { gap: 28px; padding-top: 28px; }
+  .avatar { width: 200px; height: 200px; }
+  .timeline { padding-left: 18px; }
+  .job::before { left: -27px; }
+}
+@media (max-width: 420px) {
+  .meter form { grid-template-columns: 1fr; }
+  .meter button { grid-column: auto; }
+  .buttons .btn { flex: 1 1 100%; justify-content: center; }
+  .screen .big { font-size: 1.6rem; }
+}
+
+/* ===== 12. PRINT VERSION (Ctrl+P gives a simple one-page CV) ===== */
+@page { margin: 16mm; }
+@media print {
+  /* hide the parts that only make sense on a screen */
+  header, .meter, .buttons, .avatar, #play, #contact, .detail, footer, .hero p, .hint { display: none; }
+  .print-only { display: block; }
+
+  /* plain black text on white */
+  :root { --bg: #fff; --surface: #fff; --ink: #000; --muted: #222; --navy: #000; --line: #999; }
+  body { font-size: 11pt; line-height: 1.4; }
+  a { color: #000; text-decoration: none; }
+  .wrap { max-width: none; padding: 0; }
+  section { padding: 10pt 0; }
+  .hero { display: block; padding: 0; }
+  h1 { font-size: 26pt; }
+  h1, .role { animation: none; }
+  h2::after { display: none; }
+  .role { font-size: 13pt; margin: 2pt 0; }
+  h2 { font-size: 13pt; padding-bottom: 3pt; margin-bottom: 8pt; border-bottom: 1px solid #000; }
+
+  /* simple layout for each part */
+  .timeline { display: block; margin: 0; padding: 0; border: 0; }
+  .job { margin-bottom: 10pt; break-inside: avoid; opacity: 1; transform: none; }
+  .job::before { display: none; }
+  .job ul { color: #000; }
+  .two { display: block; }
+  .item { break-inside: avoid; }
+  .reveal.waiting { opacity: 1; transform: none; }
+
+  /* skills print as a comma list */
+  .chips { display: block; }
+  .chip { display: inline; min-height: 0; padding: 0; background: none; border: 0; font: inherit; color: #000; }
+  .chip:not(:last-child)::after { content: ", "; }
+}

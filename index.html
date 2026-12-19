@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Naomi Aikhomu | Programmer-Analyst</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Public+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== TOP MENU ===== -->
+  <header>
+    <div class="wrap">
+      <a class="logo" href="#top">Naomi Aikhomu</a>
+      <nav>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#play">Play a game</a>
+        <a href="#contact">Contact</a>
+        <button class="toggle" id="themeButton" type="button">Dark mode</button>
+      </nav>
+    </div>
+    <div class="progress" id="progress"></div>
+  </header>
+
+  <main id="top">
+  <div class="wrap">
+
+    <!-- ===== HERO: name, title and photo ===== -->
+    <section class="hero">
+      <div>
+        <h1>Naomi Aikhomu</h1>
+        <div class="role">Programmer-Analyst</div>
+        <div class="print-only">Montreal, Canada | naomiaikhomu@gmail.com</div>
+        <p>I’m studying programming and systems analysis at LaSalle College. I bring two years of hands-on experience testing, integrating and troubleshooting smart prepaid meter software, along with SQL and data analysis skills.</p>
+        <div class="buttons">
+          <a class="btn main" href="#experience">See my experience</a>
+          <a class="btn alt" href="#contact">Get in touch</a>
+        </div>
+      </div>
+
+      <img class="avatar" src="photo.jpg" alt="Photo of Naomi Aikhomu">
+    </section>
+
+    <!-- ===== ABOUT ===== -->
+    <section>
+      <h2>About</h2>
+      <div class="about">
+        <p>I’m a programmer-analyst studying at LaSalle College, with a background in database management, SQL and troubleshooting. I’ve led integration work, supported customers through payment and activation problems, and tested system updates with a research and development team before release. I hold certifications in Business Analysis and Data Analysis, and I’m looking for a programmer or analyst role where I can build, analyse and improve the systems people rely on.</p>
+      </div>
+    </section>
+
+    <!-- ===== EXPERIENCE ===== -->
+    <!-- data-skills lists the skills used in each job (the skill buttons use it) -->
+    <section id="experience">
+      <h2>Experience</h2>
+      <div class="timeline">
+
+        <div class="job reveal" data-skills="System Integration, Troubleshooting, Process Improvement, Documentation, Problem-Solving, Leadership, Teamwork, Communication">
+          <h3>System Integrator / Customer Support</h3>
+          <div class="company">MOMAS-EPAIL MIC Limited</div>
+          <div class="when">July 2024 to September 2026</div>
+          <ul>
+            <li>Managed the integration and customer support team, resolving customer and technical issues quickly.</li>
+            <li>Configured and integrated smart prepaid meter systems with their software.</li>
+            <li>Tested new applications and updates with the R&amp;D team before deployment.</li>
+            <li>Monitored system performance and flagged areas to improve.</li>
+            <li>Helped customers with meter activation, token generation and payment questions.</li>
+            <li>Wrote reports on system issues, test results and customer feedback.</li>
+          </ul>
+        </div>
+
+        <div class="job reveal" data-skills="SQL, Database Management, System Integration, Troubleshooting, Documentation">
+          <h3>NYSC Intern</h3>
+          <div class="company">Momas Systems Nigeria Limited</div>
+          <div class="when">2023 to 2024</div>
+          <ul>
+            <li>Supported SQL system integration and ongoing maintenance.</li>
+            <li>Ran testing and validation procedures.</li>
+            <li>Gave technical support to end users and documented system processes and workflows.</li>
+          </ul>
+        </div>
+
+        <div class="job reveal" data-skills="Communication, Microsoft Office Suite">
+          <h3>Assistant Personnel Officer / Secretary</h3>
+          <div class="company">Momas Systems Nigeria Limited</div>
+          <div class="when">2022</div>
+          <ul>
+            <li>Assisted with recruitment and handled administrative work and appointment scheduling.</li>
+            <li>Kept confidential documents secure and private.</li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== SKILLS (the buttons are created in script.js) ===== -->
+    <section id="skills">
+      <h2>Skills</h2>
+      <p class="hint">Select a skill to see where I’ve used it. Matching jobs above stay bright and the rest fade. Select it again to reset.</p>
+      <div class="chips reveal" id="chips"></div>
+      <div class="detail" id="detail">Pick a skill above.</div>
+    </section>
+
+    <!-- ===== EDUCATION ===== -->
+    <section id="education">
+      <h2>Education and certificates</h2>
+      <div class="two reveal">
+        <div>
+          <div class="item"><strong>Diploma in Information Technology, Programmer-Analyst</strong><span>LaSalle College, Montreal. September 2026 to present</span></div>
+          <div class="item"><strong>B.Sc. Insurance (Banking &amp; Finance)</strong><span>University of Benin. 2017 to 2021</span></div>
+        </div>
+        <div>
+          <div class="item"><strong>Business Analysis</strong><span>Coursera. 2024</span></div>
+          <div class="item"><strong>Data Analysis</strong><span>Udemy. 2024</span></div>
+          <div class="item"><strong>Currently learning</strong><span>Programming and databases in my diploma, and Python and Power BI beyond the basics.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PLAY A GAME (the meter and the SQL demo live here) ===== -->
+    <section id="play">
+      <h2>Play a game</h2>
+      <p class="hint">Two small demos based on work I’ve done. Pick one to try.</p>
+      <div class="chips">
+        <button type="button" class="chip" id="tabMeter" aria-pressed="true">Prepaid meter</button>
+        <button type="button" class="chip" id="tabSql" aria-pressed="false">SQL queries</button>
+      </div>
+
+      <!-- Game 1: the prepaid meter -->
+      <div class="play-panel" id="panelMeter">
+        <div class="meter">
+        <div class="screen" id="screen">
+          <div class="label">CREDIT</div>
+          <div class="value big" id="units">12.0 kWh</div>
+          <div class="label gap">TOKEN</div>
+          <div class="value" id="token">---- ---- ---- ---- ----</div>
+          <div class="label gap" id="status">METER RUNNING</div>
+        </div>
+        <form id="tokenForm">
+          <div><label for="amount">Amount paid ($)</label><input id="amount" type="number" min="1" value="20"></div>
+          <div><label for="rate">Rate per kWh ($)</label><input id="rate" type="number" min="0.01" step="0.01" value="0.10"></div>
+          <button type="submit">Generate token</button>
+          <button type="button" id="loadButton" disabled>Enter token on meter</button>
+        </form>
+        <small>Credit drains as a sample load runs (sped up). Let it run low, generate a token, then enter it. Tokens are random and for demonstration only.</small>
+      </div>
+      </div>
+
+      <!-- Game 2: the SQL demo (buttons and table are created in script.js) -->
+      <div class="play-panel" id="panelSql" hidden>
+        <p class="hint">SQL is my strongest skill. Pick a question about a sample table of prepaid meters to see the query and its result. The data is made up.</p>
+        <div class="chips" id="sqlButtons"></div>
+        <div class="code" id="sqlCode">Pick a question above.</div>
+        <div class="table-box" id="sqlResult"></div>
+      </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section id="contact">
+      <h2>Contact</h2>
+      <p>I’m based in Montreal, Canada. The quickest way to reach me is email.</p>
+      <div class="buttons"><a class="btn main" href="mailto:naomiaikhomu@gmail.com">Email Naomi</a></div>
+    </section>
+
+  </div>
+  </main>
+
+  <footer><div class="wrap">Built by Naomi Aikhomu with plain HTML, CSS and JavaScript.</div></footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
