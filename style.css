@@ -60,6 +60,8 @@ nav a:hover { color: var(--ink); }
 .btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border: 2px solid var(--navy); border-radius: 8px; font-weight: 600; text-decoration: none; }
 .btn.main { background: var(--navy); color: var(--navy-ink); }
 .btn.alt { color: var(--navy); }
+button.btn { background: none; font: inherit; font-weight: 600; cursor: pointer; }
+.copy-message { min-height: 1.6em; margin-top: 12px; color: var(--muted); }
 
 /* ===== 5. HERO AND THE METER ===== */
 .hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center; padding-top: 48px; }

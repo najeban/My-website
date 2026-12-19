@@ -399,3 +399,24 @@ window.addEventListener("scroll", function () {
   }
   progressBar.style.width = percent + "%";
 });
+
+
+// ===================== 8. COPY EMAIL BUTTON =====================
+// The "Email Naomi" button needs an email app on the visitor's device.
+// This button copies the address so it always works.
+const copyButton = document.getElementById("copyEmail");
+const copyMessage = document.getElementById("copyMessage");
+
+copyButton.addEventListener("click", function () {
+  const email = "naomiaikhomu@gmail.com";
+
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(email).then(function () {
+      copyMessage.textContent = "Email address copied.";
+    }, function () {
+      copyMessage.textContent = "Could not copy. Please select the address above.";
+    });
+  } else {
+    copyMessage.textContent = "Could not copy. Please select the address above.";
+  }
+});
