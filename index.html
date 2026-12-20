@@ -9,7 +9,6 @@
 </head>
 <body>
 
-  <!-- ===== TOP MENU ===== -->
   <header>
     <div class="wrap">
       <a class="logo" href="#top">Naomi Aikhomu</a>
@@ -19,6 +18,7 @@
         <a href="#education">Education</a>
         <a href="#play">Play a game</a>
         <a href="#contact">Contact</a>
+        <button class="toggle" id="motionButton" type="button">Animations: on</button>
         <button class="toggle" id="themeButton" type="button">Dark mode</button>
       </nav>
     </div>
@@ -28,7 +28,6 @@
   <main id="top">
   <div class="wrap">
 
-    <!-- ===== HERO: name, title and photo ===== -->
     <section class="hero">
       <div>
         <h1>Naomi Aikhomu</h1>
@@ -44,7 +43,6 @@
       <img class="avatar" src="photo.jpg" alt="Photo of Naomi Aikhomu">
     </section>
 
-    <!-- ===== ABOUT ===== -->
     <section>
       <h2>About</h2>
       <div class="about">
@@ -52,8 +50,6 @@
       </div>
     </section>
 
-    <!-- ===== EXPERIENCE ===== -->
-    <!-- data-skills lists the skills used in each job (the skill buttons use it) -->
     <section id="experience">
       <h2>Experience</h2>
       <div class="timeline">
@@ -96,7 +92,6 @@
       </div>
     </section>
 
-    <!-- ===== SKILLS (the buttons are created in script.js) ===== -->
     <section id="skills">
       <h2>Skills</h2>
       <p class="hint">Select a skill to see where I’ve used it. Matching jobs above stay bright and the rest fade. Select it again to reset.</p>
@@ -104,7 +99,6 @@
       <div class="detail" id="detail">Pick a skill above.</div>
     </section>
 
-    <!-- ===== EDUCATION ===== -->
     <section id="education">
       <h2>Education and certificates</h2>
       <div class="two reveal">
@@ -120,7 +114,6 @@
       </div>
     </section>
 
-    <!-- ===== PLAY A GAME (the meter and the SQL demo live here) ===== -->
     <section id="play">
       <h2>Play a game</h2>
       <p class="hint">Two small demos based on work I’ve done. Pick one to try.</p>
@@ -129,7 +122,6 @@
         <button type="button" class="chip" id="tabSql" aria-pressed="false">SQL queries</button>
       </div>
 
-      <!-- Game 1: the prepaid meter -->
       <div class="play-panel" id="panelMeter">
         <div class="meter">
         <div class="screen" id="screen">
@@ -149,7 +141,6 @@
       </div>
       </div>
 
-      <!-- Game 2: the SQL demo (buttons and table are created in script.js) -->
       <div class="play-panel" id="panelSql" hidden>
         <p class="hint">SQL is my strongest skill. Pick a question about a sample table of prepaid meters to see the query and its result. The data is made up.</p>
         <div class="chips" id="sqlButtons"></div>
@@ -158,7 +149,6 @@
       </div>
     </section>
 
-    <!-- ===== CONTACT ===== -->
     <section id="contact">
       <h2>Contact</h2>
       <p>I’m based in Montreal, Canada. The quickest way to reach me is email: <strong>naomiaikhomu@gmail.com</strong></p>

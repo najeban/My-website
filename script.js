@@ -1,7 +1,40 @@
-// ===================== 1. DARK MODE BUTTON =====================
+const motionButton = document.getElementById("motionButton");
+
+let animationsOn = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+let savedChoice = null;
+try {
+  savedChoice = localStorage.getItem("animations");
+} catch (error) {
+}
+if (savedChoice === "on") {
+  animationsOn = true;
+} else if (savedChoice === "off") {
+  animationsOn = false;
+}
+
+function applyMotion() {
+  if (animationsOn) {
+    document.documentElement.classList.add("animate");
+    motionButton.textContent = "Animations: on";
+  } else {
+    document.documentElement.classList.remove("animate");
+    motionButton.textContent = "Animations: off";
+  }
+}
+
+motionButton.addEventListener("click", function () {
+  animationsOn = !animationsOn;
+  applyMotion();
+  try {
+    localStorage.setItem("animations", animationsOn ? "on" : "off");
+  } catch (error) {
+  }
+});
+applyMotion();
+
 const themeButton = document.getElementById("themeButton");
 
-// start with the same mode the visitor's device uses
 let isDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
 
 function applyTheme() {
@@ -15,13 +48,11 @@ function applyTheme() {
 }
 
 themeButton.addEventListener("click", function () {
-  isDark = !isDark;   // switch between true and false
+  isDark = !isDark;
   applyTheme();
 });
 applyTheme();
 
-
-// ===================== 2. THE PREPAID METER =====================
 const unitsText = document.getElementById("units");
 const tokenText = document.getElementById("token");
 const statusText = document.getElementById("status");
@@ -30,13 +61,11 @@ const loadButton = document.getElementById("loadButton");
 const tokenForm = document.getElementById("tokenForm");
 const panelMeter = document.getElementById("panelMeter");
 
-let credit = 12;          // kWh left on the meter
-let tokenUnits = 0;       // kWh waiting to be entered
-let acceptedTime = 0;     // when the last token was accepted
-let spinTimer;            // used for the number-scramble effect
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let credit = 12;
+let tokenUnits = 0;
+let acceptedTime = 0;
+let spinTimer;
 
-// Makes a random 20-digit number in groups of 4, like "1234 5678 9012 3456 7890"
 function makeToken() {
   let token = "";
   for (let i = 0; i < 20; i++) {
@@ -48,12 +77,11 @@ function makeToken() {
   return token;
 }
 
-// Updates the meter screen to match the numbers above
 function updateMeter() {
   unitsText.textContent = credit.toFixed(1) + " kWh";
 
   if (credit < 5) {
-    screen.classList.add("low");      // turns the screen red
+    screen.classList.add("low");
   } else {
     screen.classList.remove("low");
   }
@@ -71,10 +99,9 @@ function updateMeter() {
   }
 }
 
-// Every half a second the meter uses 0.1 kWh (sped up for the demo)
 setInterval(function () {
   if (panelMeter.hidden) {
-    return;   // only use up credit while the meter is on screen
+    return;
   }
   credit = credit - 0.1;
   if (credit < 0) {
@@ -83,9 +110,8 @@ setInterval(function () {
   updateMeter();
 }, 500);
 
-// "Generate token" button
 tokenForm.addEventListener("submit", function (event) {
-  event.preventDefault();   // stops the page from reloading
+  event.preventDefault();
 
   const amount = Number(document.getElementById("amount").value);
   const rate = Number(document.getElementById("rate").value);
@@ -95,14 +121,13 @@ tokenForm.addEventListener("submit", function (event) {
     return;
   }
 
-  tokenUnits = amount / rate;           // for example $20 / $0.10 = 200 kWh
+  tokenUnits = amount / rate;
   const realToken = makeToken();
   loadButton.disabled = false;
 
-  if (reduceMotion) {
+  if (!animationsOn) {
     tokenText.textContent = realToken;
   } else {
-    // show random numbers for a moment, then the real token
     let spins = 0;
     clearInterval(spinTimer);
     spinTimer = setInterval(function () {
@@ -117,7 +142,6 @@ tokenForm.addEventListener("submit", function (event) {
   updateMeter();
 });
 
-// "Enter token on meter" button
 loadButton.addEventListener("click", function () {
   clearInterval(spinTimer);
   credit = credit + tokenUnits;
@@ -125,7 +149,7 @@ loadButton.addEventListener("click", function () {
   acceptedTime = Date.now();
   loadButton.disabled = true;
   tokenText.textContent = "---- ---- ---- ---- ----";
-  screen.classList.add("flash");   // green flash on the meter screen
+  screen.classList.add("flash");
   setTimeout(function () {
     screen.classList.remove("flash");
   }, 800);
@@ -133,9 +157,6 @@ loadButton.addEventListener("click", function () {
 });
 updateMeter();
 
-
-// ===================== 3. SKILL BUTTONS =====================
-// Each skill has a short note. Add or change skills here.
 const skills = {
   "SQL": "Supported SQL system integration and maintenance during my internship, and worked with the databases behind prepaid metering.",
   "Advanced Excel": "Used for reports and tracking on system issues, testing outcomes and customer feedback.",
@@ -158,11 +179,9 @@ const chipsBox = document.getElementById("chips");
 const detailBox = document.getElementById("detail");
 const jobs = document.querySelectorAll(".job");
 
-// Runs when a skill button is clicked
 function showSkill(name, button) {
   const wasSelected = button.getAttribute("aria-pressed") === "true";
 
-  // first, reset every skill button and every job
   const allChips = chipsBox.querySelectorAll(".chip");
   for (let i = 0; i < allChips.length; i++) {
     allChips[i].setAttribute("aria-pressed", "false");
@@ -171,7 +190,6 @@ function showSkill(name, button) {
     jobs[i].classList.remove("dim");
   }
 
-  // clicking the same skill again just resets everything
   if (wasSelected) {
     detailBox.textContent = "Pick a skill above.";
     return;
@@ -180,7 +198,6 @@ function showSkill(name, button) {
   button.setAttribute("aria-pressed", "true");
   detailBox.textContent = skills[name];
 
-  // count the jobs that used this skill
   let matches = 0;
   for (let i = 0; i < jobs.length; i++) {
     if (jobs[i].getAttribute("data-skills").includes(name)) {
@@ -188,7 +205,6 @@ function showSkill(name, button) {
     }
   }
 
-  // fade the jobs that did not use it (only if at least one job did)
   if (matches > 0) {
     for (let i = 0; i < jobs.length; i++) {
       if (!jobs[i].getAttribute("data-skills").includes(name)) {
@@ -198,8 +214,7 @@ function showSkill(name, button) {
   }
 }
 
-// Make one button for every skill
-let chipNumber = 0;   // used to make the buttons pop in one after another
+let chipNumber = 0;
 for (const name in skills) {
   const button = document.createElement("button");
   button.style.setProperty("--i", (chipNumber * 0.05) + "s");
@@ -214,9 +229,6 @@ for (const name in skills) {
   chipsBox.appendChild(button);
 }
 
-
-// ===================== 4. SQL DEMO =====================
-// A made-up table. Each line is one row.
 const meters = [
   { id: "M-1001", customer: "A. Bello",   area: "Ikeja", credit_kwh: 42.5, last_payment: "2026-12-10" },
   { id: "M-1002", customer: "C. Okafor",  area: "Lekki", credit_kwh: 3.2,  last_payment: "2026-11-18" },
@@ -228,7 +240,6 @@ const meters = [
   { id: "M-1008", customer: "I. Yusuf",   area: "Lekki", credit_kwh: 9.1,  last_payment: "2026-11-27" }
 ];
 
-// Each question has a name, the SQL text to show, and a function that works out the result
 const questions = [
   {
     label: "All meters",
@@ -269,7 +280,7 @@ const questions = [
     label: "Credit by area",
     sql: "SELECT area, COUNT(*) AS meters,\n       SUM(credit_kwh) AS total_kwh\nFROM meters\nGROUP BY area;",
     getRows: function () {
-      const groups = {};   // one entry per area
+      const groups = {};
       for (let i = 0; i < meters.length; i++) {
         const area = meters[i].area;
         if (!groups[area]) {
@@ -292,7 +303,6 @@ const sqlButtons = document.getElementById("sqlButtons");
 const sqlCode = document.getElementById("sqlCode");
 const sqlResult = document.getElementById("sqlResult");
 
-// Shows the SQL text and builds the result table
 function showQuestion(question, button) {
   const allButtons = sqlButtons.querySelectorAll(".chip");
   for (let i = 0; i < allButtons.length; i++) {
@@ -302,10 +312,9 @@ function showQuestion(question, button) {
   sqlCode.textContent = question.sql;
 
   const rows = question.getRows();
-  const columns = Object.keys(rows[0]);   // column names come from the first row
+  const columns = Object.keys(rows[0]);
   const table = document.createElement("table");
 
-  // header row
   const headerRow = table.insertRow();
   for (let i = 0; i < columns.length; i++) {
     const th = document.createElement("th");
@@ -313,7 +322,6 @@ function showQuestion(question, button) {
     headerRow.appendChild(th);
   }
 
-  // one table row for each result row
   for (let r = 0; r < rows.length; r++) {
     const tableRow = table.insertRow();
     for (let c = 0; c < columns.length; c++) {
@@ -321,11 +329,10 @@ function showQuestion(question, button) {
     }
   }
 
-  sqlResult.textContent = "";    // clear the old table
+  sqlResult.textContent = "";
   sqlResult.appendChild(table);
 }
 
-// Make one button for every question
 questions.forEach(function (question) {
   const button = document.createElement("button");
   button.type = "button";
@@ -338,9 +345,6 @@ questions.forEach(function (question) {
   sqlButtons.appendChild(button);
 });
 
-
-// ===================== 5. "PLAY A GAME" TABS =====================
-// Two buttons switch between the meter and the SQL demo
 const panelSql = document.getElementById("panelSql");
 const tabMeter = document.getElementById("tabMeter");
 const tabSql = document.getElementById("tabSql");
@@ -359,10 +363,6 @@ tabSql.addEventListener("click", function () {
   tabSql.setAttribute("aria-pressed", "true");
 });
 
-
-// ===================== 6. FADE IN WHEN SCROLLING =====================
-// Items with class "reveal" start hidden ("waiting") and appear when they come into view
-// make every heading fade in too
 const headings = document.querySelectorAll("h2");
 for (let i = 0; i < headings.length; i++) {
   headings[i].classList.add("reveal");
@@ -370,12 +370,12 @@ for (let i = 0; i < headings.length; i++) {
 
 const revealItems = document.querySelectorAll(".reveal");
 
-if (!reduceMotion && "IntersectionObserver" in window) {
+if (animationsOn && "IntersectionObserver" in window) {
   const observer = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
       if (entry.isIntersecting) {
         entry.target.classList.remove("waiting");
-        observer.unobserve(entry.target);   // only animate once
+        observer.unobserve(entry.target);
       }
     });
   }, { threshold: 0.15 });
@@ -386,9 +386,6 @@ if (!reduceMotion && "IntersectionObserver" in window) {
   });
 }
 
-
-// ===================== 7. SCROLL PROGRESS BAR =====================
-// The thin bar under the menu grows as you scroll down the page
 const progressBar = document.getElementById("progress");
 
 window.addEventListener("scroll", function () {
@@ -400,10 +397,6 @@ window.addEventListener("scroll", function () {
   progressBar.style.width = percent + "%";
 });
 
-
-// ===================== 8. COPY EMAIL BUTTON =====================
-// The "Email Naomi" button needs an email app on the visitor's device.
-// This button copies the address so it always works.
 const copyButton = document.getElementById("copyEmail");
 const copyMessage = document.getElementById("copyMessage");
 

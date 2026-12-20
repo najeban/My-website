@@ -1,4 +1,3 @@
-/* ===== 1. COLOURS AND FONTS (change the look here) ===== */
 :root {
   --bg: #f5f7fa;
   --surface: #ffffff;
@@ -15,7 +14,6 @@
   --body: "Public Sans", Arial, Helvetica, sans-serif;
 }
 
-/* Dark mode: script.js sets data-theme="dark" on the page */
 :root[data-theme="dark"] {
   --bg: #0e1621;
   --surface: #16202e;
@@ -28,7 +26,6 @@
   color-scheme: dark;
 }
 
-/* ===== 2. BASIC PAGE SETTINGS ===== */
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 70px; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1rem/1.6 var(--body); }
@@ -43,7 +40,6 @@ h3 { font-size: 1.1rem; font-weight: 600; }
 .hint { color: var(--muted); margin-top: -12px; max-width: 64ch; }
 .print-only { display: none; }
 
-/* ===== 3. TOP MENU ===== */
 header { position: sticky; top: 0; z-index: 9; background: var(--surface); border-bottom: 1px solid var(--line); }
 header .wrap { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; min-height: 56px; }
 .logo { font: 800 1.1rem var(--head); color: var(--ink); text-decoration: none; }
@@ -52,10 +48,8 @@ nav a { color: var(--muted); text-decoration: none; font-weight: 500; font-size:
 nav a:hover { color: var(--ink); }
 .toggle { background: none; border: 1px solid var(--line); color: var(--ink); border-radius: 8px; padding: 6px 12px; font: 500 .9rem var(--body); cursor: pointer; }
 
-/* thin bar under the menu that fills as you scroll (script.js sets the width) */
 .progress { position: absolute; left: 0; bottom: -1px; height: 3px; width: 0; background: var(--lcd-fg); }
 
-/* ===== 4. BUTTONS ===== */
 .buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
 .btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border: 2px solid var(--navy); border-radius: 8px; font-weight: 600; text-decoration: none; }
 .btn.main { background: var(--navy); color: var(--navy-ink); }
@@ -63,7 +57,6 @@ nav a:hover { color: var(--ink); }
 button.btn { background: none; font: inherit; font-weight: 600; cursor: pointer; }
 .copy-message { min-height: 1.6em; margin-top: 12px; color: var(--muted); }
 
-/* ===== 5. HERO AND THE METER ===== */
 .hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center; padding-top: 48px; }
 .hero p { max-width: 52ch; color: var(--muted); font-size: 1.1rem; }
 .role { font: 600 1.2rem var(--head); color: var(--navy); margin: 12px 0 16px; }
@@ -74,7 +67,7 @@ button.btn { background: none; font: inherit; font-weight: 600; cursor: pointer;
 .screen .gap { margin-top: 10px; }
 .screen .value { color: var(--lcd-fg); font-size: 1.15rem; letter-spacing: .06em; word-break: break-all; min-height: 1.6em; }
 .screen .big { font-size: 1.9rem; }
-.screen.low .big, .screen.low #status { color: #ff6b5e; }  /* turns red when credit is low */
+.screen.low .big, .screen.low #status { color: #ff6b5e; }
 
 .meter form { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
 .meter label { display: block; font-size: .8rem; margin-bottom: 3px; }
@@ -84,12 +77,10 @@ button.btn { background: none; font: inherit; font-weight: 600; cursor: pointer;
 #loadButton { background: transparent; color: var(--lcd-fg); border: 2px solid var(--lcd-fg); }
 .meter small { display: block; margin-top: 10px; color: #9aa5b3; }
 
-/* ===== 6. ABOUT ===== */
 .about { display: flex; flex-wrap: wrap; align-items: center; gap: 28px; }
 .about p { flex: 1 1 320px; max-width: 68ch; margin: 0; }
 .avatar { width: 260px; height: 260px; max-width: 100%; justify-self: center; border-radius: 50%; object-fit: cover; border: 4px solid var(--navy); }
 
-/* ===== 7. EXPERIENCE TIMELINE ===== */
 .timeline { display: grid; gap: 28px; margin-left: 6px; padding-left: 24px; border-left: 3px solid var(--navy); }
 .job { position: relative; transition: opacity .3s; }
 .job::before { content: ""; position: absolute; left: -33px; top: 6px; width: 14px; height: 14px; border-radius: 50%; background: var(--bg); border: 3px solid var(--navy); }
@@ -99,7 +90,6 @@ button.btn { background: none; font: inherit; font-weight: 600; cursor: pointer;
 .job li { margin-bottom: 4px; }
 .job.dim { opacity: .3; }
 
-/* ===== 8. SKILLS AND SQL DEMO ===== */
 .chips { display: flex; flex-wrap: wrap; gap: 10px; }
 .chip { min-height: 44px; padding: 0 16px; background: var(--chip); color: var(--ink); border: 2px solid transparent; border-radius: 999px; font: 500 .95rem var(--body); cursor: pointer; }
 .chip[aria-pressed="true"] { background: var(--surface); border-color: var(--navy); }
@@ -114,58 +104,44 @@ th { background: var(--chip); }
 .play-panel { margin-top: 24px; }
 .play-panel[hidden] { display: none; }
 
-/* ===== 9. EDUCATION, CONTACT, FOOTER ===== */
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
 .item { margin-bottom: 18px; }
 .item span { display: block; color: var(--muted); font-size: .92rem; }
 footer { padding: 28px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
 
-/* ===== 10. ANIMATIONS ===== */
-/* script.js adds the class "waiting" to items that have not been scrolled to yet */
 .reveal { transition: opacity .5s, transform .5s; }
 .reveal.waiting { opacity: 0; transform: translateY(14px); }
 
-/* Only play these if the visitor has not turned animations off on their device */
-@media (prefers-reduced-motion: no-preference) {
-  @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
-  @keyframes pulse { 50% { opacity: .4; } }
-  .hero h1 { animation: rise .6s ease both; }
-  .hero .role { animation: rise .6s .1s ease both; }
-  .hero p { animation: rise .6s .2s ease both; }
-  .hero .buttons { animation: rise .6s .3s ease both; }
-  .screen.low #status { animation: pulse 1s ease-in-out infinite; }
-  .btn, .chip { transition: transform .15s, box-shadow .15s; }
-  .btn:hover, .chip:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(0, 0, 0, .15); }
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes pulse { 50% { opacity: .4; } }
+@keyframes pop { from { opacity: 0; transform: scale(.7); } to { opacity: 1; transform: none; } }
+@keyframes type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes float { 50% { transform: translateY(-10px); } }
+@keyframes dot { from { transform: scale(0); } to { transform: scale(1); } }
+@keyframes flash { from { background: #4a7a35; } to { background: var(--lcd-bg); } }
 
-  /* --- more animations --- */
-  @keyframes pop { from { opacity: 0; transform: scale(.7); } to { opacity: 1; transform: none; } }
-  @keyframes type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
-  @keyframes float { 50% { transform: translateY(-10px); } }
-  @keyframes dot { from { transform: scale(0); } to { transform: scale(1); } }
-  @keyframes flash { from { background: #4a7a35; } to { background: var(--lcd-bg); } }
+.animate .hero h1 { animation: rise .6s ease both; }
+.animate .hero .role { animation: rise .6s .1s ease both; }
+.animate .hero p { animation: rise .6s .2s ease both; }
+.animate .hero .buttons { animation: rise .6s .3s ease both; }
+.animate .screen.low #status { animation: pulse 1s ease-in-out infinite; }
+.animate .btn, .animate .chip { transition: transform .15s, box-shadow .15s; }
+.animate .btn:hover, .animate .chip:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(0, 0, 0, .15); }
 
-  /* the job title types itself out */
-  .hero .role { width: fit-content; animation: type 1.4s .5s steps(18) both; }
+.animate .hero .role { width: fit-content; animation: type 1.4s .5s steps(18) both; }
 
-  /* the photo pops in, then floats gently */
-  .avatar { animation: pop .8s .3s ease both, float 5s 1.2s ease-in-out infinite; }
+.animate .avatar { animation: pop .8s .3s ease both, float 5s 1.2s ease-in-out infinite; }
 
-  /* skill buttons pop in one after another (script.js gives each one a delay) */
-  .chips.reveal:not(.waiting) .chip { animation: pop .4s backwards; animation-delay: var(--i, 0s); }
+.animate .chips.reveal:not(.waiting) .chip { animation: pop .4s backwards; animation-delay: var(--i, 0s); }
 
-  /* a line grows under each heading when it appears */
-  h2::after { content: ""; display: block; width: 0; height: 4px; margin-top: 8px; border-radius: 2px; background: var(--navy); transition: width .8s .2s; }
-  h2:not(.waiting)::after { width: 64px; }
+.animate h2::after { content: ""; display: block; width: 0; height: 4px; margin-top: 8px; border-radius: 2px; background: var(--navy); transition: width .8s .2s; }
+.animate h2:not(.waiting)::after { width: 64px; }
 
-  /* timeline jobs slide in from the left and their dots pop */
-  .job.reveal.waiting { transform: translateX(-30px); }
-  .job:not(.waiting)::before { animation: dot .5s .3s backwards; }
+.animate .job.reveal.waiting { transform: translateX(-30px); }
+.animate .job:not(.waiting)::before { animation: dot .5s .3s backwards; }
 
-  /* the meter screen flashes green when a token is accepted */
-  .screen.flash { animation: flash .8s; }
-}
+.animate .screen.flash { animation: flash .8s; }
 
-/* ===== 11. SMALLER SCREENS (tablet and phone) ===== */
 @media (min-width: 1200px) { .wrap { max-width: 1140px; } }
 @media (max-width: 760px) {
   .hero, .two { grid-template-columns: 1fr; }
@@ -189,14 +165,12 @@ footer { padding: 28px 0; border-top: 1px solid var(--line); color: var(--muted)
   .screen .big { font-size: 1.6rem; }
 }
 
-/* ===== 12. PRINT VERSION (Ctrl+P gives a simple one-page CV) ===== */
 @page { margin: 16mm; }
 @media print {
-  /* hide the parts that only make sense on a screen */
+
   header, .meter, .buttons, .avatar, #play, #contact, .detail, footer, .hero p, .hint { display: none; }
   .print-only { display: block; }
 
-  /* plain black text on white */
   :root { --bg: #fff; --surface: #fff; --ink: #000; --muted: #222; --navy: #000; --line: #999; }
   body { font-size: 11pt; line-height: 1.4; }
   a { color: #000; text-decoration: none; }
@@ -204,12 +178,11 @@ footer { padding: 28px 0; border-top: 1px solid var(--line); color: var(--muted)
   section { padding: 10pt 0; }
   .hero { display: block; padding: 0; }
   h1 { font-size: 26pt; }
-  h1, .role { animation: none; }
-  h2::after { display: none; }
+  .animate .hero h1, .animate .hero .role { animation: none; }
+  .animate h2::after, h2::after { display: none; }
   .role { font-size: 13pt; margin: 2pt 0; }
   h2 { font-size: 13pt; padding-bottom: 3pt; margin-bottom: 8pt; border-bottom: 1px solid #000; }
 
-  /* simple layout for each part */
   .timeline { display: block; margin: 0; padding: 0; border: 0; }
   .job { margin-bottom: 10pt; break-inside: avoid; opacity: 1; transform: none; }
   .job::before { display: none; }
@@ -218,7 +191,6 @@ footer { padding: 28px 0; border-top: 1px solid var(--line); color: var(--muted)
   .item { break-inside: avoid; }
   .reveal.waiting { opacity: 1; transform: none; }
 
-  /* skills print as a comma list */
   .chips { display: block; }
   .chip { display: inline; min-height: 0; padding: 0; background: none; border: 0; font: inherit; color: #000; }
   .chip:not(:last-child)::after { content: ", "; }
