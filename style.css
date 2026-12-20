@@ -108,6 +108,12 @@ th { background: var(--chip); }
 .play-panel { margin-top: 24px; }
 .play-panel[hidden] { display: none; }
 
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+.card { padding: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.card p { margin: 8px 0 14px; color: var(--muted); }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tags span { padding: 4px 12px; background: var(--chip); border-radius: 999px; font-size: .85rem; }
+
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
 .item { margin-bottom: 18px; }
 .item span { display: block; color: var(--muted); font-size: .92rem; }
@@ -145,6 +151,8 @@ footer { padding: 28px 0; border-top: 1px solid var(--line); color: var(--muted)
 .animate .job:not(.waiting)::before { animation: dot .5s .3s backwards; }
 
 .animate .screen.flash { animation: flash .8s; }
+.animate .card.reveal { transition: opacity .5s, transform .5s, box-shadow .15s; }
+.animate .card:hover { transform: translateY(-3px); box-shadow: 0 8px 18px rgba(0, 0, 0, .12); }
 
 @media (min-width: 1200px) { .wrap { max-width: 1140px; } }
 @media (max-width: 760px) {
@@ -194,6 +202,12 @@ footer { padding: 28px 0; border-top: 1px solid var(--line); color: var(--muted)
   .job ul { color: #000; }
   .two { display: block; }
   .item { break-inside: avoid; }
+  .cards { display: block; }
+  .card { margin-bottom: 8pt; padding: 0; border: 0; break-inside: avoid; }
+  .card p { margin: 2pt 0; color: #000; }
+  .tags { display: block; }
+  .tags span { padding: 0; background: none; }
+  .tags span:not(:last-child)::after { content: ", "; }
   .animate .job.reveal.waiting, .reveal.waiting { opacity: 1; transform: none; }
 
   .chips { display: block; }
