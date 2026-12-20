@@ -109,6 +109,8 @@ button.btn { background: none; font: inherit; font-weight: 600; cursor: pointer;
 .chips { display: flex; flex-wrap: wrap; gap: 10px; }
 .chip { min-height: 44px; padding: 0 16px; background: var(--chip); color: var(--ink); border: 2px solid transparent; border-radius: 999px; font: 500 .95rem var(--body); cursor: pointer; }
 .chip[aria-pressed="true"] { background: var(--surface); border-color: var(--navy); }
+.skill-group { margin-bottom: 18px; }
+.skill-group h3 { margin-bottom: 8px; font-size: .95rem; color: var(--muted); }
 .detail { margin-top: 20px; min-height: 4.5em; padding: 16px 20px; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--navy); border-radius: 8px; }
 
 .code { margin-top: 14px; min-height: 3em; padding: 12px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; font: 500 .9rem/1.5 "Courier New", Courier, monospace; white-space: pre; overflow-x: auto; }
@@ -125,6 +127,12 @@ th { background: var(--chip); }
 .card p { margin: 8px 0 14px; color: var(--muted); }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; }
 .tags span { padding: 4px 12px; background: var(--chip); border-radius: 999px; font-size: .85rem; }
+
+.quotes { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+.quote { margin: 0; padding: 20px 22px; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--lcd-fg); border-radius: 12px; }
+.quote p { margin: 0 0 12px; font-size: 1.05rem; }
+.quote cite { display: block; font-style: normal; font-weight: 600; }
+.quote span { color: var(--muted); font-size: .9rem; }
 
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
 .item { margin-bottom: 18px; }
@@ -154,7 +162,7 @@ footer { padding: 28px 0; border-top: 1px solid var(--line); color: var(--muted)
 
 .animate .hero:not(.away) .avatar { animation: pop .8s .3s ease both, float 5s 1.2s ease-in-out infinite; }
 
-.animate .chips.reveal:not(.waiting) .chip { animation: pop .4s backwards; animation-delay: var(--i, 0s); }
+.animate .skill-groups:not(.waiting) .chip { animation: pop .4s backwards; animation-delay: var(--i, 0s); }
 
 .animate h2::after { content: ""; display: block; width: 0; height: 4px; margin-top: 8px; border-radius: 2px; background: var(--navy); transition: width .8s .2s; }
 .animate h2:not(.waiting)::after { width: 64px; }
@@ -217,6 +225,8 @@ footer { padding: 28px 0; border-top: 1px solid var(--line); color: var(--muted)
   .two { display: block; }
   .item { break-inside: avoid; }
   .cards { display: block; }
+  .quotes { display: block; }
+  .quote { margin-bottom: 8pt; padding: 0; border: 0; break-inside: avoid; }
   .card { margin-bottom: 8pt; padding: 0; border: 0; break-inside: avoid; }
   .card p { margin: 2pt 0; color: #000; }
   .tags { display: block; }
@@ -225,6 +235,9 @@ footer { padding: 28px 0; border-top: 1px solid var(--line); color: var(--muted)
   .animate .job.reveal.waiting, .reveal.waiting { opacity: 1; transform: none; }
 
   .chips { display: block; }
+  .skill-group { margin-bottom: 3pt; }
+  .skill-group h3 { display: inline; margin-right: 4pt; font-size: 10pt; color: #000; }
+  .skill-group .chips { display: inline; }
   .chip { display: inline; min-height: 0; padding: 0; background: none; border: 0; font: inherit; color: #000; }
   .chip:not(:last-child)::after { content: ", "; }
 }

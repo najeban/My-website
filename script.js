@@ -158,7 +158,14 @@ loadButton.addEventListener("click", function () {
 updateMeter();
 
 const skills = {
-  "SQL": "Supported SQL system integration and maintenance during my internship, and worked with the databases behind prepaid metering.",
+  "HTML": "Built this website and my study flashcard website with HTML: pages, sections, forms and buttons.",
+  "CSS": "Styled this site with CSS: Flexbox and Grid layouts, layouts that adapt to phones and tablets, animations, dark mode and a print version.",
+  "JavaScript": "Wrote the interactive parts of this site in plain JavaScript: the meter demo, SQL demo, skill filter, scroll animations and theme buttons.",
+  "GitHub": "Host this website with GitHub Pages and keep the project files in a GitHub repository.",
+  "Data Analysis": "Completed a Data Analysis certificate (Udemy, 2024) and wrote reports on system issues, test results and customer feedback.",
+  "Business Analysis": "Completed a Business Analysis certificate (Coursera, 2024).",
+  "Testing and Validation": "Tested new applications and updates with the R&D team before deployment, and ran testing and validation procedures during my internship.",
+  "SQL": "Supported SQL system integration and maintenance during my internship, worked with the databases behind prepaid metering, and built the SQL demo on this site.",
   "Advanced Excel": "Used for reports and tracking on system issues, testing outcomes and customer feedback.",
   "Power BI (Basic)": "Basic level. I’m building it up through my Data Analysis certificate and my diploma.",
   "Python (Basic)": "Basic level. I’m learning more in my Programmer-Analyst diploma at LaSalle College.",
@@ -214,19 +221,41 @@ function showSkill(name, button) {
   }
 }
 
+const skillGroups = [
+  { title: "Programming and web", names: ["HTML", "CSS", "JavaScript", "SQL", "Python (Basic)", "GitHub"] },
+  { title: "Data and analysis", names: ["Database Management", "Data Analysis", "Business Analysis", "Requirements Gathering", "Power BI (Basic)", "Advanced Excel", "Microsoft Office Suite"] },
+  { title: "Testing and systems", names: ["Testing and Validation", "Troubleshooting", "System Integration", "Process Improvement", "Documentation"] },
+  { title: "People and problem-solving", names: ["Problem-Solving", "Leadership", "Teamwork", "Communication"] }
+];
+
 let chipNumber = 0;
-for (const name in skills) {
-  const button = document.createElement("button");
-  button.style.setProperty("--i", (chipNumber * 0.05) + "s");
-  chipNumber = chipNumber + 1;
-  button.type = "button";
-  button.className = "chip";
-  button.textContent = name;
-  button.setAttribute("aria-pressed", "false");
-  button.addEventListener("click", function () {
-    showSkill(name, button);
-  });
-  chipsBox.appendChild(button);
+for (let g = 0; g < skillGroups.length; g++) {
+  const group = skillGroups[g];
+  const groupBox = document.createElement("div");
+  groupBox.className = "skill-group";
+  const heading = document.createElement("h3");
+  heading.textContent = group.title;
+  const row = document.createElement("div");
+  row.className = "chips";
+
+  for (let i = 0; i < group.names.length; i++) {
+    const name = group.names[i];
+    const button = document.createElement("button");
+    button.style.setProperty("--i", (chipNumber * 0.05) + "s");
+    chipNumber = chipNumber + 1;
+    button.type = "button";
+    button.className = "chip";
+    button.textContent = name;
+    button.setAttribute("aria-pressed", "false");
+    button.addEventListener("click", function () {
+      showSkill(name, button);
+    });
+    row.appendChild(button);
+  }
+
+  groupBox.appendChild(heading);
+  groupBox.appendChild(row);
+  chipsBox.appendChild(groupBox);
 }
 
 const meters = [
@@ -362,6 +391,29 @@ tabSql.addEventListener("click", function () {
   tabMeter.setAttribute("aria-pressed", "false");
   tabSql.setAttribute("aria-pressed", "true");
 });
+
+const recommendations = [];
+
+const quotesBox = document.getElementById("quotes");
+if (recommendations.length > 0) {
+  for (let i = 0; i < recommendations.length; i++) {
+    const item = recommendations[i];
+    const card = document.createElement("blockquote");
+    card.className = "quote reveal";
+    const text = document.createElement("p");
+    text.textContent = "\u201C" + item.text + "\u201D";
+    const person = document.createElement("cite");
+    person.textContent = item.name;
+    const role = document.createElement("span");
+    role.textContent = item.role;
+    card.appendChild(text);
+    card.appendChild(person);
+    card.appendChild(role);
+    quotesBox.appendChild(card);
+  }
+  document.getElementById("recommendations").hidden = false;
+  document.getElementById("recNav").hidden = false;
+}
 
 const headings = document.querySelectorAll("h2");
 for (let i = 0; i < headings.length; i++) {

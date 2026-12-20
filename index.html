@@ -9,9 +9,16 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Naomi Aikhomu | Programmer-Analyst">
   <meta property="og:description" content="Programmer-analyst in Montreal with experience in SQL, system integration and troubleshooting. See her experience, projects and interactive demos.">
+  <link rel="canonical" href="https://najeban.github.io/My-website/">
+  <meta property="og:url" content="https://najeban.github.io/My-website/">
+  <meta property="og:image" content="https://najeban.github.io/My-website/preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Naomi Aikhomu, Programmer-Analyst">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23143f6f'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial' font-size='28' font-weight='700' fill='white'%3ENA%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Public+Sans:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 
@@ -23,6 +30,7 @@
         <a href="#skills">Skills</a>
         <a href="#projects">Projects</a>
         <a href="#education">Education</a>
+        <a href="#recommendations" id="recNav" hidden>Recommendations</a>
         <a href="#play">Interactive demos</a>
         <a href="#contact">Contact</a>
         <button class="toggle" id="motionButton" type="button">Animations: on</button>
@@ -63,7 +71,7 @@
       <div class="timeline">
         <div class="traveler" id="traveler"></div>
 
-        <div class="job reveal" data-skills="System Integration, Troubleshooting, Process Improvement, Documentation, Problem-Solving, Leadership, Teamwork, Communication">
+        <div class="job reveal" data-skills="Testing and Validation, System Integration, Troubleshooting, Process Improvement, Documentation, Problem-Solving, Leadership, Teamwork, Communication">
           <h3>System Integrator / Customer Support</h3>
           <div class="company">MOMAS-EPAIL MIC Limited</div>
           <div class="when">July 2024 to September 2026</div>
@@ -77,7 +85,7 @@
           </ul>
         </div>
 
-        <div class="job reveal" data-skills="SQL, Database Management, System Integration, Troubleshooting, Documentation">
+        <div class="job reveal" data-skills="SQL, Database Management, Testing and Validation, System Integration, Troubleshooting, Documentation">
           <h3>NYSC Intern</h3>
           <div class="company">Momas Systems Nigeria Limited</div>
           <div class="when">2023 to 2024</div>
@@ -104,7 +112,7 @@
     <section id="skills">
       <h2>Skills</h2>
       <p class="hint">Select a skill to see where I’ve used it. Matching jobs above stay bright and the rest fade. Select it again to reset.</p>
-      <div class="chips reveal" id="chips"></div>
+      <div class="skill-groups reveal" id="chips"></div>
       <div class="detail" id="detail">Pick a skill above.</div>
     </section>
 
@@ -137,6 +145,11 @@
           <div class="item"><strong>Currently learning</strong><span>Programming and databases in my diploma, and Python and Power BI beyond the basics.</span></div>
         </div>
       </div>
+    </section>
+
+    <section id="recommendations" hidden>
+      <h2>Recommendations</h2>
+      <div class="quotes" id="quotes"></div>
     </section>
 
     <section id="play">
@@ -191,6 +204,6 @@
 
   <footer><div class="wrap">Built by Naomi Aikhomu with plain HTML, CSS and JavaScript.</div></footer>
 
-  <script src="script.js?v=3"></script>
+  <script src="script.js?v=5"></script>
 </body>
 </html>
