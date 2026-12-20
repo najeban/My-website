@@ -413,3 +413,31 @@ copyButton.addEventListener("click", function () {
     copyMessage.textContent = "Could not copy. Please select the address above.";
   }
 });
+
+
+const timeline = document.querySelector(".timeline");
+const traveler = document.getElementById("traveler");
+
+function moveTraveler() {
+  const box = timeline.getBoundingClientRect();
+  let position = window.innerHeight / 2 - box.top;
+  if (position < 0) {
+    position = 0;
+  }
+  if (position > box.height) {
+    position = box.height;
+  }
+  traveler.style.top = (position - 11) + "px";
+
+  for (let i = 0; i < jobs.length; i++) {
+    if (jobs[i].offsetTop + 13 <= position) {
+      jobs[i].classList.add("passed");
+    } else {
+      jobs[i].classList.remove("passed");
+    }
+  }
+}
+
+window.addEventListener("scroll", moveTraveler);
+window.addEventListener("resize", moveTraveler);
+moveTraveler();

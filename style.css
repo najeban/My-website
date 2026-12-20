@@ -81,7 +81,7 @@ button.btn { background: none; font: inherit; font-weight: 600; cursor: pointer;
 .about p { flex: 1 1 320px; max-width: 68ch; margin: 0; }
 .avatar { width: 260px; height: 260px; max-width: 100%; justify-self: center; border-radius: 50%; object-fit: cover; border: 4px solid var(--navy); }
 
-.timeline { display: grid; gap: 28px; margin-left: 6px; padding-left: 24px; border-left: 3px solid var(--navy); }
+.timeline { position: relative; display: grid; gap: 28px; margin-left: 6px; padding-left: 24px; border-left: 3px solid var(--navy); }
 .job { position: relative; transition: opacity .3s; }
 .job::before { content: ""; position: absolute; left: -33px; top: 6px; width: 14px; height: 14px; border-radius: 50%; background: var(--bg); border: 3px solid var(--navy); }
 .job .company { color: var(--navy); font-weight: 600; }
@@ -89,6 +89,10 @@ button.btn { background: none; font: inherit; font-weight: 600; cursor: pointer;
 .job ul { margin: 8px 0 0; padding-left: 18px; color: var(--muted); }
 .job li { margin-bottom: 4px; }
 .job.dim { opacity: .3; }
+.job::before { transition: background .3s; }
+.traveler { display: none; position: absolute; left: -12px; top: 0; width: 22px; height: 22px; border-radius: 50%; background: var(--lcd-fg); box-shadow: 0 0 0 5px rgba(242, 177, 52, .3); transition: top .15s linear; }
+.animate .traveler { display: block; }
+.animate .job.passed::before { background: var(--navy); }
 
 .chips { display: flex; flex-wrap: wrap; gap: 10px; }
 .chip { min-height: 44px; padding: 0 16px; background: var(--chip); color: var(--ink); border: 2px solid transparent; border-radius: 999px; font: 500 .95rem var(--body); cursor: pointer; }
@@ -180,6 +184,7 @@ footer { padding: 28px 0; border-top: 1px solid var(--line); color: var(--muted)
   h1 { font-size: 26pt; }
   .animate .hero h1, .animate .hero .role { animation: none; }
   .animate h2::after, h2::after { display: none; }
+  .animate .traveler, .traveler { display: none; }
   .role { font-size: 13pt; margin: 2pt 0; }
   h2 { font-size: 13pt; padding-bottom: 3pt; margin-bottom: 8pt; border-bottom: 1px solid #000; }
 
