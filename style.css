@@ -10,6 +10,10 @@
   --lcd-bg: #1b2a22;
   --lcd-fg: #f2b134;
   --lcd-dim: #8a7440;
+  --dot: rgba(20, 63, 111, .12);
+  --band: rgba(20, 63, 111, .05);
+  --glow-a: rgba(20, 63, 111, .18);
+  --glow-b: rgba(242, 177, 52, .22);
   --head: "Bricolage Grotesque", "Trebuchet MS", Arial, sans-serif;
   --body: "Public Sans", Arial, Helvetica, sans-serif;
 }
@@ -23,16 +27,24 @@
   --navy-ink: #0e1621;
   --line: #26354a;
   --chip: #1f2d40;
+  --dot: rgba(111, 168, 232, .14);
+  --band: rgba(255, 255, 255, .035);
+  --glow-a: rgba(111, 168, 232, .20);
+  --glow-b: rgba(242, 177, 52, .12);
   color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 70px; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1rem/1.6 var(--body); }
+body { margin: 0; background-color: var(--bg); background-image: radial-gradient(var(--dot) 1.2px, transparent 1.2px); background-size: 24px 24px; color: var(--ink); font: 400 1rem/1.6 var(--body); }
+main { position: relative; }
+main::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 680px; background: radial-gradient(ellipse 50% 70% at 15% 0%, var(--glow-a), transparent), radial-gradient(ellipse 45% 60% at 85% 10%, var(--glow-b), transparent); pointer-events: none; }
+main > .wrap { position: relative; }
 a { color: var(--navy); }
 :focus-visible { outline: 3px solid var(--lcd-fg); outline-offset: 2px; }
 .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
 section { padding: 56px 0; }
+section:nth-of-type(even) { background: var(--band); box-shadow: 0 0 0 100vmax var(--band); clip-path: inset(0 -100vmax); }
 h1, h2, h3 { font-family: var(--head); line-height: 1.1; margin: 0; }
 h1 { font-size: clamp(2.4rem, 6vw, 4rem); font-weight: 800; }
 h2 { font-size: 1.9rem; font-weight: 800; margin-bottom: 24px; }
@@ -184,7 +196,9 @@ footer { padding: 28px 0; border-top: 1px solid var(--line); color: var(--muted)
   .print-only { display: block; }
 
   :root { --bg: #fff; --surface: #fff; --ink: #000; --muted: #222; --navy: #000; --line: #999; }
-  body { font-size: 11pt; line-height: 1.4; }
+  body { font-size: 11pt; line-height: 1.4; background-image: none; }
+  main::before { display: none; }
+  section, section:nth-of-type(even) { background: none; box-shadow: none; clip-path: none; }
   a { color: #000; text-decoration: none; }
   .wrap { max-width: none; padding: 0; }
   section { padding: 10pt 0; }
