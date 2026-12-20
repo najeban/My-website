@@ -373,17 +373,28 @@ const revealItems = document.querySelectorAll(".reveal");
 if (animationsOn && "IntersectionObserver" in window) {
   const observer = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
-      if (entry.isIntersecting) {
+      if (entry.intersectionRatio >= 0.15) {
         entry.target.classList.remove("waiting");
-        observer.unobserve(entry.target);
+      } else if (!entry.isIntersecting) {
+        entry.target.classList.add("waiting");
       }
     });
-  }, { threshold: 0.15 });
+  }, { threshold: [0, 0.15] });
 
   revealItems.forEach(function (item) {
     item.classList.add("waiting");
     observer.observe(item);
   });
+
+  const hero = document.querySelector(".hero");
+  const heroObserver = new IntersectionObserver(function (entries) {
+    if (entries[0].isIntersecting) {
+      hero.classList.remove("away");
+    } else {
+      hero.classList.add("away");
+    }
+  });
+  heroObserver.observe(hero);
 }
 
 const progressBar = document.getElementById("progress");

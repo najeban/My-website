@@ -124,17 +124,17 @@ footer { padding: 28px 0; border-top: 1px solid var(--line); color: var(--muted)
 @keyframes dot { from { transform: scale(0); } to { transform: scale(1); } }
 @keyframes flash { from { background: #4a7a35; } to { background: var(--lcd-bg); } }
 
-.animate .hero h1 { animation: rise .6s ease both; }
-.animate .hero .role { animation: rise .6s .1s ease both; }
-.animate .hero p { animation: rise .6s .2s ease both; }
-.animate .hero .buttons { animation: rise .6s .3s ease both; }
+.animate .hero:not(.away) h1 { animation: rise .6s ease both; }
+.animate .hero:not(.away) .role { animation: rise .6s .1s ease both; }
+.animate .hero:not(.away) p { animation: rise .6s .2s ease both; }
+.animate .hero:not(.away) .buttons { animation: rise .6s .3s ease both; }
 .animate .screen.low #status { animation: pulse 1s ease-in-out infinite; }
 .animate .btn, .animate .chip { transition: transform .15s, box-shadow .15s; }
 .animate .btn:hover, .animate .chip:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(0, 0, 0, .15); }
 
-.animate .hero .role { width: fit-content; animation: type 1.4s .5s steps(18) both; }
+.animate .hero:not(.away) .role { width: fit-content; animation: type 1.4s .5s steps(18) both; }
 
-.animate .avatar { animation: pop .8s .3s ease both, float 5s 1.2s ease-in-out infinite; }
+.animate .hero:not(.away) .avatar { animation: pop .8s .3s ease both, float 5s 1.2s ease-in-out infinite; }
 
 .animate .chips.reveal:not(.waiting) .chip { animation: pop .4s backwards; animation-delay: var(--i, 0s); }
 
@@ -182,7 +182,7 @@ footer { padding: 28px 0; border-top: 1px solid var(--line); color: var(--muted)
   section { padding: 10pt 0; }
   .hero { display: block; padding: 0; }
   h1 { font-size: 26pt; }
-  .animate .hero h1, .animate .hero .role { animation: none; }
+  .animate .hero:not(.away) h1, .animate .hero:not(.away) .role { animation: none; }
   .animate h2::after, h2::after { display: none; }
   .animate .traveler, .traveler { display: none; }
   .role { font-size: 13pt; margin: 2pt 0; }
@@ -194,7 +194,7 @@ footer { padding: 28px 0; border-top: 1px solid var(--line); color: var(--muted)
   .job ul { color: #000; }
   .two { display: block; }
   .item { break-inside: avoid; }
-  .reveal.waiting { opacity: 1; transform: none; }
+  .animate .job.reveal.waiting, .reveal.waiting { opacity: 1; transform: none; }
 
   .chips { display: block; }
   .chip { display: inline; min-height: 0; padding: 0; background: none; border: 0; font: inherit; color: #000; }
