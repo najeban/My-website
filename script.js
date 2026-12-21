@@ -17,8 +17,6 @@ const words = {
   sqlPick: ["Pick a question above.", "Choisissez une question ci-dessus."],
   copied: ["Email address copied.", "Adresse courriel copiée."],
   copyFail: ["Could not copy. Please select the address above.", "Copie impossible. Veuillez sélectionner l’adresse ci-dessus."],
-  animOn: ["Animations: on", "Animations : oui"],
-  animOff: ["Animations: off", "Animations : non"],
   darkBtn: ["Dark mode", "Mode sombre"],
   lightBtn: ["Light mode", "Mode clair"]
 };
@@ -30,40 +28,8 @@ function say(key) {
   return words[key][0];
 }
 
-const motionButton = document.getElementById("motionButton");
-
-let animationsOn = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-let savedChoice = null;
-try {
-  savedChoice = localStorage.getItem("animations");
-} catch (error) {
-}
-if (savedChoice === "on") {
-  animationsOn = true;
-} else if (savedChoice === "off") {
-  animationsOn = false;
-}
-
-function applyMotion() {
-  if (animationsOn) {
-    document.documentElement.classList.add("animate");
-    motionButton.textContent = say("animOn");
-  } else {
-    document.documentElement.classList.remove("animate");
-    motionButton.textContent = say("animOff");
-  }
-}
-
-motionButton.addEventListener("click", function () {
-  animationsOn = !animationsOn;
-  applyMotion();
-  try {
-    localStorage.setItem("animations", animationsOn ? "on" : "off");
-  } catch (error) {
-  }
-});
-applyMotion();
+document.documentElement.classList.add("animate");
+const animationsOn = true;
 
 const themeButton = document.getElementById("themeButton");
 
@@ -557,28 +523,18 @@ const revealItems = document.querySelectorAll(".reveal");
 if (animationsOn && "IntersectionObserver" in window) {
   const observer = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
-      if (entry.intersectionRatio >= 0.15) {
+      if (entry.isIntersecting) {
         entry.target.classList.remove("waiting");
-      } else if (!entry.isIntersecting) {
-        entry.target.classList.add("waiting");
+        observer.unobserve(entry.target);
       }
     });
-  }, { threshold: [0, 0.15] });
+  }, { threshold: 0.15 });
 
   revealItems.forEach(function (item) {
     item.classList.add("waiting");
     observer.observe(item);
   });
 
-  const hero = document.querySelector(".hero");
-  const heroObserver = new IntersectionObserver(function (entries) {
-    if (entries[0].isIntersecting) {
-      hero.classList.remove("away");
-    } else {
-      hero.classList.add("away");
-    }
-  });
-  heroObserver.observe(hero);
 }
 
 const progressBar = document.getElementById("progress");
@@ -677,7 +633,6 @@ function translatePage() {
     }
   }
 
-  applyMotion();
   applyTheme();
   buildSkillButtons();
   buildSqlButtons();
