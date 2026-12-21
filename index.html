@@ -26,12 +26,13 @@
     <div class="wrap">
       <a class="logo" href="#top">Aikhomu Naomi</a>
       <nav>
-        <a href="#experience">Experience</a>
-        <a href="#skills">Skills</a>
-        <a href="#projects">Projects</a>
-        <a href="#education">Education</a>
-        <a href="#recommendations" id="recNav" hidden>Recommendations</a>
-        <a href="#play">Interactive demos</a>
+        <button class="toggle" id="langButton" type="button">Français</button>
+        <a href="#experience" data-fr="Expérience">Experience</a>
+        <a href="#skills" data-fr="Compétences">Skills</a>
+        <a href="#projects" data-fr="Projets">Projects</a>
+        <a href="#education" data-fr="Formation">Education</a>
+        <a href="#recommendations" id="recNav" hidden data-fr="Recommandations">Recommendations</a>
+        <a href="#play" data-fr="Démos interactives">Interactive demos</a>
         <a href="#contact">Contact</a>
         <button class="toggle" id="motionButton" type="button">Animations: on</button>
         <button class="toggle" id="themeButton" type="button">Dark mode</button>
@@ -46,63 +47,63 @@
     <section class="hero">
       <div>
         <h1>Aikhomu Naomi</h1>
-        <div class="role">Programmer-Analyst</div>
+        <div class="role" data-fr="Programmeur-analyste">Programmer-Analyst</div>
         <div class="print-only">Montreal, Canada | naomiaikhomu@gmail.com | github.com/najeban</div>
-        <p>I bring two years of hands-on experience testing, integrating and troubleshooting smart prepaid meter software, along with SQL and data analysis skills.</p>
+        <p data-fr="J’apporte deux ans d’expérience pratique en test, en intégration et en dépannage de logiciels de compteurs intelligents prépayés, ainsi que des compétences en SQL et en analyse de données.">I bring two years of hands-on experience testing, integrating and troubleshooting smart prepaid meter software, along with SQL and data analysis skills.</p>
         <div class="buttons">
-          <a class="btn main" href="#experience">See my experience</a>
-          <a class="btn alt" href="#contact">Get in touch</a>
-          <a class="btn alt" href="Naomi-Aikhomu-CV.pdf" download>Download CV</a>
+          <a class="btn main" href="#experience" data-fr="Voir mon expérience">See my experience</a>
+          <a class="btn alt" href="#contact" data-fr="Me joindre">Get in touch</a>
+          <a class="btn alt cv-link" href="Naomi-Aikhomu-CV.pdf" download data-fr="Télécharger mon CV">Download CV</a>
         </div>
       </div>
 
-      <img class="avatar" src="photo.jpg" alt="Photo of Naomi Aikhomu">
+      <img class="avatar" src="photo.jpg" alt="Photo of Aikhomu Naomi">
     </section>
 
     <section>
-      <h2>About</h2>
+      <h2 data-fr="À propos">About</h2>
       <div class="about">
-        <p>I’m a programmer-analyst with a background in database management, SQL and troubleshooting. I’ve led integration work, supported customers through payment and activation problems, and tested system updates with a research and development team before release. I hold certifications in Business Analysis and Data Analysis, and I’m looking for a programmer or analyst role where I can build, analyse and improve the systems people rely on.</p>
+        <p data-fr="Je suis programmeur-analyste et j’ai de l’expérience en gestion de bases de données, en SQL et en dépannage. J’ai dirigé des travaux d’intégration, accompagné des clients lors de problèmes de paiement et d’activation, et testé des mises à jour de systèmes avec une équipe de recherche et développement avant leur mise en production. Je détiens des certificats en analyse d’affaires et en analyse de données, et je cherche un poste de programmeur ou d’analyste où je pourrai concevoir, analyser et améliorer les systèmes sur lesquels les gens comptent.">I’m a programmer-analyst with a background in database management, SQL and troubleshooting. I’ve led integration work, supported customers through payment and activation problems, and tested system updates with a research and development team before release. I hold certifications in Business Analysis and Data Analysis, and I’m looking for a programmer or analyst role where I can build, analyse and improve the systems people rely on.</p>
       </div>
     </section>
 
     <section id="experience">
-      <h2>Experience</h2>
+      <h2 data-fr="Expérience">Experience</h2>
       <div class="timeline">
         <div class="traveler" id="traveler"></div>
 
         <div class="job reveal" data-skills="Testing and Validation, System Integration, Troubleshooting, Process Improvement, Documentation, Problem-Solving, Leadership, Teamwork, Communication">
-          <h3>System Integrator / Customer Support</h3>
+          <h3 data-fr="Intégration de systèmes / Soutien à la clientèle">System Integrator / Customer Support</h3>
           <div class="company">MOMAS-EPAIL MIC Limited</div>
-          <div class="when">July 2024 to September 2026</div>
+          <div class="when" data-fr="Juillet 2024 à septembre 2026">July 2024 to September 2026</div>
           <ul>
-            <li>Managed the integration and customer support team, resolving customer and technical issues quickly.</li>
-            <li>Configured and integrated smart prepaid meter systems with their software.</li>
-            <li>Tested new applications and updates with the R&amp;D team before deployment.</li>
-            <li>Monitored system performance and flagged areas to improve.</li>
-            <li>Helped customers with meter activation, token generation and payment questions.</li>
-            <li>Wrote reports on system issues, test results and customer feedback.</li>
+            <li data-fr="Direction de l’équipe d’intégration et de soutien à la clientèle, avec résolution rapide des problèmes des clients et des problèmes techniques.">Managed the integration and customer support team, resolving customer and technical issues quickly.</li>
+            <li data-fr="Configuration et intégration de systèmes de compteurs intelligents prépayés avec leurs logiciels.">Configured and integrated smart prepaid meter systems with their software.</li>
+            <li data-fr="Test de nouvelles applications et de mises à jour avec l’équipe de R-D avant le déploiement.">Tested new applications and updates with the R&amp;D team before deployment.</li>
+            <li data-fr="Suivi du rendement des systèmes et repérage des points à améliorer.">Monitored system performance and flagged areas to improve.</li>
+            <li data-fr="Aide aux clients pour l’activation des compteurs, la génération de jetons et les questions de paiement.">Helped customers with meter activation, token generation and payment questions.</li>
+            <li data-fr="Rédaction de rapports sur les problèmes de système, les résultats de tests et les commentaires des clients.">Wrote reports on system issues, test results and customer feedback.</li>
           </ul>
         </div>
 
         <div class="job reveal" data-skills="SQL, Database Management, Testing and Validation, System Integration, Troubleshooting, Documentation">
-          <h3>NYSC Intern</h3>
+          <h3 data-fr="Stagiaire NYSC">NYSC Intern</h3>
           <div class="company">Momas Systems Nigeria Limited</div>
-          <div class="when">2023 to 2024</div>
+          <div class="when" data-fr="2023 à 2024">2023 to 2024</div>
           <ul>
-            <li>Supported SQL system integration and ongoing maintenance.</li>
-            <li>Ran testing and validation procedures.</li>
-            <li>Gave technical support to end users and documented system processes and workflows.</li>
+            <li data-fr="Soutien à l’intégration de systèmes SQL et à leur maintenance continue.">Supported SQL system integration and ongoing maintenance.</li>
+            <li data-fr="Exécution de procédures de test et de validation.">Ran testing and validation procedures.</li>
+            <li data-fr="Soutien technique aux utilisateurs et documentation des processus et des flux de travail des systèmes.">Gave technical support to end users and documented system processes and workflows.</li>
           </ul>
         </div>
 
         <div class="job reveal" data-skills="Communication, Microsoft Office Suite">
-          <h3>Assistant Personnel Officer / Secretary</h3>
+          <h3 data-fr="Assistance au service du personnel / Secrétariat">Assistant Personnel Officer / Secretary</h3>
           <div class="company">Momas Systems Nigeria Limited</div>
           <div class="when">2022</div>
           <ul>
-            <li>Assisted with recruitment and handled administrative work and appointment scheduling.</li>
-            <li>Kept confidential documents secure and private.</li>
+            <li data-fr="Participation au recrutement, travail administratif et gestion des rendez-vous.">Assisted with recruitment and handled administrative work and appointment scheduling.</li>
+            <li data-fr="Protection de la sécurité et de la confidentialité des documents confidentiels.">Kept confidential documents secure and private.</li>
           </ul>
         </div>
 
@@ -110,76 +111,76 @@
     </section>
 
     <section id="skills">
-      <h2>Skills</h2>
-      <p class="hint">Select a skill to see where I’ve used it. Matching jobs above stay bright and the rest fade. Select it again to reset.</p>
+      <h2 data-fr="Compétences">Skills</h2>
+      <p class="hint" data-fr="Sélectionnez une compétence pour voir où je l’ai utilisée. Les postes correspondants restent en évidence et les autres s’estompent. Sélectionnez-la de nouveau pour réinitialiser.">Select a skill to see where I’ve used it. Matching jobs above stay bright and the rest fade. Select it again to reset.</p>
       <div class="skill-groups reveal" id="chips"></div>
       <div class="detail" id="detail">Pick a skill above.</div>
     </section>
 
     <section id="projects">
-      <h2>Projects</h2>
+      <h2 data-fr="Projets">Projects</h2>
       <div class="cards">
         <article class="card reveal">
-          <h3>CV website</h3>
-          <p>The site you are on. A responsive, printable CV built by hand with a prepaid meter demo, an SQL demo, dark mode and scroll animations.</p>
+          <h3 data-fr="Site web de CV">CV website</h3>
+          <p data-fr="Le site que vous consultez. Un CV adaptatif et imprimable, conçu à la main, avec une démo de compteur prépayé, une démo SQL, un mode sombre et des animations de défilement.">The site you are on. A responsive, printable CV built by hand with a prepaid meter demo, an SQL demo, dark mode and scroll animations.</p>
           <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>GitHub Pages</span></div>
         </article>
         <article class="card reveal">
-          <h3>Study flashcard website</h3>
-          <p>A school project that turns course materials into flashcards, review questions and key pointers, written in plain JavaScript.</p>
+          <h3 data-fr="Site web de cartes mémoire pour l’étude">Study flashcard website</h3>
+          <p data-fr="Un projet scolaire qui transforme le matériel de cours en cartes mémoire, en questions de révision et en points clés, écrit en JavaScript pur.">A school project that turns course materials into flashcards, review questions and key pointers, written in plain JavaScript.</p>
           <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
         </article>
       </div>
     </section>
 
     <section id="education">
-      <h2>Education and certificates</h2>
+      <h2 data-fr="Formation et certificats">Education and certificates</h2>
       <div class="two reveal">
         <div>
-          <div class="item"><strong>Diploma in Information Technology, Programmer-Analyst</strong><span>LaSalle College, Montreal. September 2026 to present</span></div>
-          <div class="item"><strong>B.Sc. Insurance (Banking &amp; Finance)</strong><span>University of Benin. 2017 to 2021</span></div>
+          <div class="item"><strong data-fr="Diplôme en technologies de l’information, programmeur-analyste">Diploma in Information Technology, Programmer-Analyst</strong><span data-fr="Collège LaSalle, Montréal. Septembre 2026 à aujourd’hui">LaSalle College, Montreal. September 2026 to present</span></div>
+          <div class="item"><strong data-fr="B.Sc. en assurance (banque et finance)">B.Sc. Insurance (Banking &amp; Finance)</strong><span data-fr="Université du Bénin. 2017 à 2021">University of Benin. 2017 to 2021</span></div>
         </div>
         <div>
-          <div class="item"><strong>Business Analysis</strong><span>Coursera. 2024</span></div>
-          <div class="item"><strong>Data Analysis</strong><span>Udemy. 2024</span></div>
+          <div class="item"><strong data-fr="Analyse d’affaires">Business Analysis</strong><span>Coursera. 2024</span></div>
+          <div class="item"><strong data-fr="Analyse de données">Data Analysis</strong><span>Udemy. 2024</span></div>
         </div>
       </div>
     </section>
 
     <section id="recommendations" hidden>
-      <h2>Recommendations</h2>
+      <h2 data-fr="Recommandations">Recommendations</h2>
       <div class="quotes" id="quotes"></div>
     </section>
 
     <section id="play">
-      <h2>Interactive demos</h2>
-      <p class="hint">Two small demos based on work I’ve done. Pick one to try.</p>
+      <h2 data-fr="Démos interactives">Interactive demos</h2>
+      <p class="hint" data-fr="Deux petites démos inspirées de mon travail. Choisissez-en une à essayer.">Two small demos based on work I’ve done. Pick one to try.</p>
       <div class="chips">
-        <button type="button" class="chip" id="tabMeter" aria-pressed="true">Prepaid meter</button>
-        <button type="button" class="chip" id="tabSql" aria-pressed="false">SQL queries</button>
+        <button type="button" class="chip" id="tabMeter" aria-pressed="true" data-fr="Compteur prépayé">Prepaid meter</button>
+        <button type="button" class="chip" id="tabSql" aria-pressed="false" data-fr="Requêtes SQL">SQL queries</button>
       </div>
 
       <div class="play-panel" id="panelMeter">
         <div class="meter">
         <div class="screen" id="screen">
-          <div class="label">CREDIT</div>
+          <div class="label" data-fr="CRÉDIT">CREDIT</div>
           <div class="value big" id="units">12.0 kWh</div>
-          <div class="label gap">TOKEN</div>
+          <div class="label gap" data-fr="JETON">TOKEN</div>
           <div class="value" id="token">---- ---- ---- ---- ----</div>
           <div class="label gap" id="status">METER RUNNING</div>
         </div>
         <form id="tokenForm">
-          <div><label for="amount">Amount paid ($)</label><input id="amount" type="number" min="1" value="20"></div>
-          <div><label for="rate">Rate per kWh ($)</label><input id="rate" type="number" min="0.01" step="0.01" value="0.10"></div>
-          <button type="submit">Generate token</button>
-          <button type="button" id="loadButton" disabled>Enter token on meter</button>
+          <div><label for="amount" data-fr="Montant payé ($)">Amount paid ($)</label><input id="amount" type="number" min="1" value="20"></div>
+          <div><label for="rate" data-fr="Tarif par kWh ($)">Rate per kWh ($)</label><input id="rate" type="number" min="0.01" step="0.01" value="0.10"></div>
+          <button type="submit" data-fr="Générer un jeton">Generate token</button>
+          <button type="button" id="loadButton" disabled data-fr="Entrer le jeton au compteur">Enter token on meter</button>
         </form>
-        <small>Credit drains as a sample load runs (sped up). Let it run low, generate a token, then enter it. Tokens are random and for demonstration only.</small>
+        <small data-fr="Le crédit diminue avec une charge d’exemple (accélérée). Laissez-le baisser, générez un jeton, puis entrez-le. Les jetons sont aléatoires et servent uniquement à la démonstration.">Credit drains as a sample load runs (sped up). Let it run low, generate a token, then enter it. Tokens are random and for demonstration only.</small>
       </div>
       </div>
 
       <div class="play-panel" id="panelSql" hidden>
-        <p class="hint">SQL is my strongest skill. Pick a question about a sample table of prepaid meters to see the query and its result. The data is made up.</p>
+        <p class="hint" data-fr="Le SQL est ma plus grande force. Choisissez une question sur un tableau d’exemple de compteurs prépayés pour voir la requête et son résultat. Les données sont fictives.">SQL is my strongest skill. Pick a question about a sample table of prepaid meters to see the query and its result. The data is made up.</p>
         <div class="chips" id="sqlButtons"></div>
         <div class="code" id="sqlCode">Pick a question above.</div>
         <div class="table-box" id="sqlResult"></div>
@@ -188,11 +189,11 @@
 
     <section id="contact">
       <h2>Contact</h2>
-      <p>I’m based in Montreal, Canada. The quickest way to reach me is email: <strong>naomiaikhomu@gmail.com</strong></p>
+      <p><span data-fr="Je suis à Montréal, au Canada. Le moyen le plus rapide de me joindre est le courriel :">I’m based in Montreal, Canada. The quickest way to reach me is email:</span> <strong>naomiaikhomu@gmail.com</strong></p>
       <div class="buttons">
-        <a class="btn main" href="mailto:naomiaikhomu@gmail.com">Email Me</a>
-        <button class="btn alt" id="copyEmail" type="button">Copy email address</button>
-        <a class="btn alt" href="Naomi-Aikhomu-CV.pdf" download>Download CV</a>
+        <a class="btn main" href="mailto:naomiaikhomu@gmail.com" data-fr="Écrire à Naomi">Email Naomi</a>
+        <button class="btn alt" id="copyEmail" type="button" data-fr="Copier l’adresse courriel">Copy email address</button>
+        <a class="btn alt cv-link" href="Naomi-Aikhomu-CV.pdf" download data-fr="Télécharger mon CV">Download CV</a>
         <a class="btn alt" href="https://github.com/najeban" target="_blank" rel="noopener">GitHub</a>
       </div>
       <p class="copy-message" id="copyMessage"></p>
@@ -203,6 +204,6 @@
 
   <footer><div class="wrap">© 2026 Aikhomu Naomi</div></footer>
 
-  <script src="script.js?v=6"></script>
+  <script src="script.js?v=7"></script>
 </body>
 </html>

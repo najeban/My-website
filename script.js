@@ -1,3 +1,35 @@
+let lang = "en";
+try {
+  if (localStorage.getItem("language") === "fr") {
+    lang = "fr";
+  }
+} catch (error) {
+}
+
+const words = {
+  running: ["METER RUNNING", "COMPTEUR EN MARCHE"],
+  low: ["LOW CREDIT", "CRÉDIT FAIBLE"],
+  none: ["NO CREDIT: ENTER TOKEN", "AUCUN CRÉDIT : ENTREZ UN JETON"],
+  ready: ["TOKEN READY: ", "JETON PRÊT : "],
+  accepted: ["TOKEN ACCEPTED", "JETON ACCEPTÉ"],
+  needAmount: ["Enter an amount and rate", "Entrez un montant et un tarif"],
+  pick: ["Pick a skill above.", "Choisissez une compétence ci-dessus."],
+  sqlPick: ["Pick a question above.", "Choisissez une question ci-dessus."],
+  copied: ["Email address copied.", "Adresse courriel copiée."],
+  copyFail: ["Could not copy. Please select the address above.", "Copie impossible. Veuillez sélectionner l’adresse ci-dessus."],
+  animOn: ["Animations: on", "Animations : oui"],
+  animOff: ["Animations: off", "Animations : non"],
+  darkBtn: ["Dark mode", "Mode sombre"],
+  lightBtn: ["Light mode", "Mode clair"]
+};
+
+function say(key) {
+  if (lang === "fr") {
+    return words[key][1];
+  }
+  return words[key][0];
+}
+
 const motionButton = document.getElementById("motionButton");
 
 let animationsOn = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -16,10 +48,10 @@ if (savedChoice === "on") {
 function applyMotion() {
   if (animationsOn) {
     document.documentElement.classList.add("animate");
-    motionButton.textContent = "Animations: on";
+    motionButton.textContent = say("animOn");
   } else {
     document.documentElement.classList.remove("animate");
-    motionButton.textContent = "Animations: off";
+    motionButton.textContent = say("animOff");
   }
 }
 
@@ -40,10 +72,10 @@ let isDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
 function applyTheme() {
   if (isDark) {
     document.documentElement.setAttribute("data-theme", "dark");
-    themeButton.textContent = "Light mode";
+    themeButton.textContent = say("lightBtn");
   } else {
     document.documentElement.setAttribute("data-theme", "light");
-    themeButton.textContent = "Dark mode";
+    themeButton.textContent = say("darkBtn");
   }
 }
 
@@ -87,15 +119,15 @@ function updateMeter() {
   }
 
   if (tokenUnits > 0) {
-    statusText.textContent = "TOKEN READY: " + tokenUnits.toFixed(1) + " kWh";
+    statusText.textContent = say("ready") + tokenUnits.toFixed(1) + " kWh";
   } else if (Date.now() - acceptedTime < 3000) {
-    statusText.textContent = "TOKEN ACCEPTED";
+    statusText.textContent = say("accepted");
   } else if (credit <= 0) {
-    statusText.textContent = "NO CREDIT: ENTER TOKEN";
+    statusText.textContent = say("none");
   } else if (credit < 5) {
-    statusText.textContent = "LOW CREDIT";
+    statusText.textContent = say("low");
   } else {
-    statusText.textContent = "METER RUNNING";
+    statusText.textContent = say("running");
   }
 }
 
@@ -117,7 +149,7 @@ tokenForm.addEventListener("submit", function (event) {
   const rate = Number(document.getElementById("rate").value);
 
   if (amount <= 0 || rate <= 0) {
-    tokenText.textContent = "Enter an amount and rate";
+    tokenText.textContent = say("needAmount");
     return;
   }
 
@@ -167,8 +199,8 @@ const skills = {
   "Testing and Validation": "Tested new applications and updates with the R&D team before deployment, and ran testing and validation procedures during my internship.",
   "SQL": "Supported SQL system integration and maintenance during my internship, worked with the databases behind prepaid metering, and built the SQL demo on this site.",
   "Advanced Excel": "Used for reports and tracking on system issues, testing outcomes and customer feedback.",
-  "Power BI (Basic)": "Basic level. I’m building it up through my Data Analysis certificate and my diploma.",
-  "Python (Basic)": "Basic level. I’m learning more in my Programmer-Analyst diploma at LaSalle College.",
+  "Power BI (Basic)": "Basic level.",
+  "Python (Basic)": "Basic level.",
   "System Integration": "Configured and integrated smart prepaid meter systems with their billing and payment software.",
   "Database Management": "Maintained SQL systems and kept them running alongside the metering software.",
   "Troubleshooting": "Diagnosed meter, payment and software problems for customers and fixed them quickly.",
@@ -198,12 +230,12 @@ function showSkill(name, button) {
   }
 
   if (wasSelected) {
-    detailBox.textContent = "Pick a skill above.";
+    detailBox.textContent = say("pick");
     return;
   }
 
   button.setAttribute("aria-pressed", "true");
-  detailBox.textContent = skills[name];
+  detailBox.textContent = skillText(name);
 
   let matches = 0;
   for (let i = 0; i < jobs.length; i++) {
@@ -221,6 +253,90 @@ function showSkill(name, button) {
   }
 }
 
+const skillsFr = {
+  "HTML": "J’ai conçu ce site et mon site de cartes mémoire avec HTML : pages, sections, formulaires et boutons.",
+  "CSS": "J’ai stylisé ce site avec CSS : mises en page Flexbox et Grid, affichage adapté aux téléphones et aux tablettes, animations, mode sombre et version imprimable.",
+  "JavaScript": "J’ai écrit les parties interactives de ce site en JavaScript pur : la démo du compteur, la démo SQL, le filtre de compétences, les animations de défilement et les boutons de thème.",
+  "GitHub": "J’héberge ce site avec GitHub Pages et je garde les fichiers du projet dans un dépôt GitHub.",
+  "Data Analysis": "J’ai obtenu un certificat en analyse de données (Udemy, 2024) et rédigé des rapports sur les problèmes de système, les résultats de tests et les commentaires des clients.",
+  "Business Analysis": "J’ai obtenu un certificat en analyse d’affaires (Coursera, 2024).",
+  "Testing and Validation": "J’ai testé de nouvelles applications et des mises à jour avec l’équipe de R-D avant le déploiement, et exécuté des procédures de test et de validation durant mon stage.",
+  "SQL": "J’ai soutenu l’intégration et la maintenance de systèmes SQL durant mon stage, travaillé avec les bases de données des compteurs prépayés et conçu la démo SQL de ce site.",
+  "Advanced Excel": "Utilisé pour les rapports et le suivi des problèmes de système, des résultats de tests et des commentaires des clients.",
+  "Power BI (Basic)": "Notions de base.",
+  "Python (Basic)": "Notions de base.",
+  "System Integration": "J’ai configuré et intégré des systèmes de compteurs intelligents prépayés avec leurs logiciels de facturation et de paiement.",
+  "Database Management": "J’ai assuré la maintenance de systèmes SQL et leur bon fonctionnement avec les logiciels de compteurs.",
+  "Troubleshooting": "J’ai diagnostiqué et corrigé rapidement des problèmes de compteurs, de paiement et de logiciels pour les clients.",
+  "Requirements Gathering": "Couvert dans mon certificat en analyse d’affaires et utilisé avec la R-D et les clients pour planifier des améliorations.",
+  "Process Improvement": "J’ai suivi le rendement des systèmes, signalé les points à améliorer, puis travaillé avec d’autres équipes sur les changements.",
+  "Documentation": "J’ai documenté les processus, les flux de travail, les problèmes et les résultats de tests.",
+  "Microsoft Office Suite": "Utilisation quotidienne pour les rapports, la planification et le travail administratif.",
+  "Problem-Solving": "J’ai résolu des problèmes de clients et des problèmes techniques à titre de responsable de l’équipe de soutien.",
+  "Leadership": "J’ai dirigé l’équipe d’intégration de systèmes et de soutien à la clientèle.",
+  "Teamwork": "J’ai collaboré avec la R-D et d’autres équipes pour déployer des améliorations aux systèmes.",
+  "Communication": "J’ai expliqué des problèmes techniques aux clients et rédigé des rapports pour mes collègues."
+};
+
+const skillNamesFr = {
+  "Database Management": "Gestion de bases de données",
+  "Data Analysis": "Analyse de données",
+  "Business Analysis": "Analyse d’affaires",
+  "Requirements Gathering": "Collecte des exigences",
+  "Power BI (Basic)": "Power BI (notions de base)",
+  "Python (Basic)": "Python (notions de base)",
+  "Advanced Excel": "Excel avancé",
+  "Microsoft Office Suite": "Suite Microsoft Office",
+  "Testing and Validation": "Tests et validation",
+  "Troubleshooting": "Dépannage",
+  "System Integration": "Intégration de systèmes",
+  "Process Improvement": "Amélioration des processus",
+  "Problem-Solving": "Résolution de problèmes",
+  "Teamwork": "Travail d’équipe"
+};
+
+const groupTitlesFr = {
+  "Programming and web": "Programmation et web",
+  "Data and analysis": "Données et analyse",
+  "Testing and systems": "Tests et systèmes",
+  "People and problem-solving": "Relations humaines et résolution de problèmes"
+};
+
+const questionsFr = {
+  "All meters": "Tous les compteurs",
+  "Low credit": "Crédit faible",
+  "No payment this month": "Aucun paiement ce mois-ci",
+  "Credit by area": "Crédit par secteur"
+};
+
+function skillText(name) {
+  if (lang === "fr") {
+    return skillsFr[name];
+  }
+  return skills[name];
+}
+
+function skillLabel(name) {
+  if (lang === "fr" && skillNamesFr[name]) {
+    return skillNamesFr[name];
+  }
+  return name;
+}
+
+function groupTitle(title) {
+  if (lang === "fr") {
+    return groupTitlesFr[title];
+  }
+  return title;
+}
+
+function questionLabel(label) {
+  if (lang === "fr") {
+    return questionsFr[label];
+  }
+  return label;
+}
+
 const skillGroups = [
   { title: "Programming and web", names: ["HTML", "CSS", "JavaScript", "SQL", "Python (Basic)", "GitHub"] },
   { title: "Data and analysis", names: ["Database Management", "Data Analysis", "Business Analysis", "Requirements Gathering", "Power BI (Basic)", "Advanced Excel", "Microsoft Office Suite"] },
@@ -228,35 +344,44 @@ const skillGroups = [
   { title: "People and problem-solving", names: ["Problem-Solving", "Leadership", "Teamwork", "Communication"] }
 ];
 
-let chipNumber = 0;
-for (let g = 0; g < skillGroups.length; g++) {
-  const group = skillGroups[g];
-  const groupBox = document.createElement("div");
-  groupBox.className = "skill-group";
-  const heading = document.createElement("h3");
-  heading.textContent = group.title;
-  const row = document.createElement("div");
-  row.className = "chips";
-
-  for (let i = 0; i < group.names.length; i++) {
-    const name = group.names[i];
-    const button = document.createElement("button");
-    button.style.setProperty("--i", (chipNumber * 0.05) + "s");
-    chipNumber = chipNumber + 1;
-    button.type = "button";
-    button.className = "chip";
-    button.textContent = name;
-    button.setAttribute("aria-pressed", "false");
-    button.addEventListener("click", function () {
-      showSkill(name, button);
-    });
-    row.appendChild(button);
+function buildSkillButtons() {
+  chipsBox.textContent = "";
+  detailBox.textContent = say("pick");
+  for (let i = 0; i < jobs.length; i++) {
+    jobs[i].classList.remove("dim");
   }
+  let chipNumber = 0;
+  for (let g = 0; g < skillGroups.length; g++) {
+    const group = skillGroups[g];
+    const groupBox = document.createElement("div");
+    groupBox.className = "skill-group";
+    const heading = document.createElement("h3");
+    heading.textContent = groupTitle(group.title);
+    const row = document.createElement("div");
+    row.className = "chips";
 
-  groupBox.appendChild(heading);
-  groupBox.appendChild(row);
-  chipsBox.appendChild(groupBox);
+    for (let i = 0; i < group.names.length; i++) {
+      const name = group.names[i];
+      const button = document.createElement("button");
+      button.style.setProperty("--i", (chipNumber * 0.05) + "s");
+      chipNumber = chipNumber + 1;
+      button.type = "button";
+      button.className = "chip";
+      button.textContent = skillLabel(name);
+      button.setAttribute("aria-pressed", "false");
+      button.addEventListener("click", function () {
+        showSkill(name, button);
+      });
+      row.appendChild(button);
+    }
+
+    groupBox.appendChild(heading);
+    groupBox.appendChild(row);
+    chipsBox.appendChild(groupBox);
+  }
 }
+
+buildSkillButtons();
 
 const meters = [
   { id: "M-1001", customer: "A. Bello",   area: "Ikeja", credit_kwh: 42.5, last_payment: "2026-12-10" },
@@ -362,17 +487,24 @@ function showQuestion(question, button) {
   sqlResult.appendChild(table);
 }
 
-questions.forEach(function (question) {
-  const button = document.createElement("button");
-  button.type = "button";
-  button.className = "chip";
-  button.textContent = question.label;
-  button.setAttribute("aria-pressed", "false");
-  button.addEventListener("click", function () {
-    showQuestion(question, button);
+function buildSqlButtons() {
+  sqlButtons.textContent = "";
+  sqlResult.textContent = "";
+  sqlCode.textContent = say("sqlPick");
+  questions.forEach(function (question) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "chip";
+    button.textContent = questionLabel(question.label);
+    button.setAttribute("aria-pressed", "false");
+    button.addEventListener("click", function () {
+      showQuestion(question, button);
+    });
+    sqlButtons.appendChild(button);
   });
-  sqlButtons.appendChild(button);
-});
+}
+
+buildSqlButtons();
 
 const panelSql = document.getElementById("panelSql");
 const tabMeter = document.getElementById("tabMeter");
@@ -468,12 +600,12 @@ copyButton.addEventListener("click", function () {
 
   if (navigator.clipboard) {
     navigator.clipboard.writeText(email).then(function () {
-      copyMessage.textContent = "Email address copied.";
+      copyMessage.textContent = say("copied");
     }, function () {
-      copyMessage.textContent = "Could not copy. Please select the address above.";
+      copyMessage.textContent = say("copyFail");
     });
   } else {
-    copyMessage.textContent = "Could not copy. Please select the address above.";
+    copyMessage.textContent = say("copyFail");
   }
 });
 
@@ -504,3 +636,65 @@ function moveTraveler() {
 window.addEventListener("scroll", moveTraveler);
 window.addEventListener("resize", moveTraveler);
 moveTraveler();
+
+
+const langButton = document.getElementById("langButton");
+
+function translatePage() {
+  const items = document.querySelectorAll("[data-fr]");
+  for (let i = 0; i < items.length; i++) {
+    if (!items[i].hasAttribute("data-en")) {
+      items[i].setAttribute("data-en", items[i].textContent);
+    }
+    if (lang === "fr") {
+      items[i].textContent = items[i].getAttribute("data-fr");
+    } else {
+      items[i].textContent = items[i].getAttribute("data-en");
+    }
+  }
+
+  document.documentElement.lang = lang;
+  const photo = document.querySelector(".avatar");
+  const description = document.querySelector('meta[name="description"]');
+  if (lang === "fr") {
+    document.title = "Aikhomu Naomi | Programmeur-analyste";
+    langButton.textContent = "English";
+    photo.alt = "Photo de Aikhomu Naomi";
+    description.content = "Aikhomu Naomi est programmeur-analyste à Montréal et possède de l’expérience en SQL, en intégration de systèmes et en dépannage. Découvrez son expérience, ses projets et ses démos interactives.";
+  } else {
+    document.title = "Aikhomu Naomi | Programmer-Analyst";
+    langButton.textContent = "Français";
+    photo.alt = "Photo of Aikhomu Naomi";
+    description.content = "Aikhomu Naomi is a programmer-analyst in Montreal with experience in SQL, system integration and troubleshooting. See her experience, projects and interactive demos.";
+  }
+
+  const cvLinks = document.querySelectorAll(".cv-link");
+  for (let i = 0; i < cvLinks.length; i++) {
+    if (lang === "fr") {
+      cvLinks[i].href = "Naomi-Aikhomu-CV-FR.pdf";
+    } else {
+      cvLinks[i].href = "Naomi-Aikhomu-CV.pdf";
+    }
+  }
+
+  applyMotion();
+  applyTheme();
+  buildSkillButtons();
+  buildSqlButtons();
+  updateMeter();
+}
+
+langButton.addEventListener("click", function () {
+  if (lang === "en") {
+    lang = "fr";
+  } else {
+    lang = "en";
+  }
+  try {
+    localStorage.setItem("language", lang);
+  } catch (error) {
+  }
+  translatePage();
+});
+
+translatePage();
